@@ -1,0 +1,6259 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Trip Planner ✈️</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+            scroll-behavior:smooth;
+        }
+
+        body{
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.45),
+                rgba(0,0,0,0.75)
+            ),
+            url('/static/collage.jpeg');
+
+            background-size:cover;
+            background-position:center;
+
+            background-attachment:fixed;
+
+            animation:bgZoom 18s ease-in-out infinite alternate;
+
+            overflow-x:hidden;
+
+            position:relative;
+
+            color:white;
+        }
+
+        /* BG */
+
+        @keyframes bgZoom{
+
+            0%{
+                background-size:100%;
+            }
+
+            100%{
+                background-size:110%;
+            }
+
+        }
+
+        body::before{
+
+            content:"";
+
+            position:fixed;
+
+            width:100%;
+            height:100%;
+
+            background:
+            radial-gradient(circle at top left,
+            rgba(0,198,255,0.15),
+            transparent 30%),
+
+            radial-gradient(circle at bottom right,
+            rgba(255,0,150,0.12),
+            transparent 35%);
+
+            z-index:-1;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+
+            width:100%;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:22px 60px;
+
+            position:fixed;
+
+            top:0;
+
+            z-index:999;
+
+            background:rgba(0,0,0,0.25);
+
+            backdrop-filter:blur(10px);
+        }
+
+        .logo{
+
+            font-size:30px;
+
+            font-weight:bold;
+
+            color:white;
+
+            animation:logoGlow 2s ease infinite alternate;
+        }
+
+        @keyframes logoGlow{
+
+            from{
+                text-shadow:0 0 10px #00c6ff;
+            }
+
+            to{
+                text-shadow:
+                0 0 20px #00c6ff,
+                0 0 40px #0072ff;
+            }
+
+        }
+
+        .nav-links{
+
+            display:flex;
+
+            gap:15px;
+
+            flex-wrap:wrap;
+        }
+
+        .nav-btn{
+
+            text-decoration:none;
+
+            color:white;
+
+            padding:12px 22px;
+
+            border-radius:30px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(10px);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            transition:0.35s;
+
+            font-weight:bold;
+        }
+
+        .nav-btn:hover{
+
+            transform:
+            translateY(-3px)
+            scale(1.05);
+
+            background:white;
+
+            color:black;
+        }
+
+        /* HERO */
+
+        .hero{
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            padding:120px 20px 50px;
+        }
+
+        .hero-box{
+
+            width:90%;
+            max-width:850px;
+
+            background:rgba(255,255,255,0.10);
+
+            backdrop-filter:blur(16px);
+
+            border-radius:35px;
+
+            padding:60px 40px;
+
+            text-align:center;
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            animation:fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+
+                opacity:0;
+
+                transform:
+                translateY(40px);
+
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:
+                translateY(0);
+
+            }
+
+        }
+
+        .hero h1{
+
+            font-size:68px;
+
+            margin-bottom:20px;
+
+            animation:titleGlow 2s ease infinite alternate;
+        }
+
+        @keyframes titleGlow{
+
+            from{
+                text-shadow:0 0 10px #00c6ff;
+            }
+
+            to{
+                text-shadow:
+                0 0 25px #00c6ff,
+                0 0 50px #0072ff;
+            }
+
+        }
+
+        .hero p{
+
+            font-size:18px;
+
+            color:#eee;
+
+            line-height:1.7;
+
+            margin-bottom:35px;
+        }
+
+        .buttons{
+
+            display:flex;
+
+            justify-content:center;
+
+            gap:18px;
+
+            flex-wrap:wrap;
+        }
+
+        .main-btn{
+
+            text-decoration:none;
+
+            color:white;
+
+            padding:15px 30px;
+
+            border-radius:35px;
+
+            font-size:17px;
+
+            font-weight:bold;
+
+            transition:0.35s;
+        }
+
+        .login-btn{
+
+            background:
+            linear-gradient(
+                to right,
+                #00c6ff,
+                #0072ff
+            );
+        }
+
+        .register-btn{
+
+            background:
+            linear-gradient(
+                to right,
+                #ff4da6,
+                #7a5cff
+            );
+        }
+
+        .explore-btn{
+
+            background:
+            linear-gradient(
+                to right,
+                #00ff99,
+                #00c6ff
+            );
+        }
+
+        .main-btn:hover{
+
+            transform:
+            translateY(-4px)
+            scale(1.06);
+        }
+
+        .quote{
+
+            margin-top:30px;
+
+            color:#ddd;
+
+            font-size:15px;
+        }
+
+        /* STATES */
+
+        .explore-section{
+
+            padding:90px 40px;
+        }
+
+        .section-title{
+
+            text-align:center;
+
+            font-size:55px;
+
+            margin-bottom:15px;
+
+            color:white;
+
+            animation:logoGlow 2s ease infinite alternate;
+        }
+
+        .section-sub{
+
+            text-align:center;
+
+            color:#ddd;
+
+            margin-bottom:50px;
+
+            font-size:18px;
+        }
+
+        .states-grid{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(280px,1fr));
+
+            gap:30px;
+        }
+
+        /* CARD */
+
+        .state-card{
+
+            position:relative;
+
+            overflow:hidden;
+
+            border-radius:28px;
+
+            background:rgba(255,255,255,0.10);
+
+            backdrop-filter:blur(12px);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            transition:0.4s;
+
+            box-shadow:
+            0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .state-card:hover{
+
+            transform:
+            translateY(-10px)
+            scale(1.03);
+        }
+
+        .state-card img{
+
+            width:100%;
+            height:240px;
+
+            object-fit:cover;
+
+            transition:0.5s;
+        }
+
+        .state-card:hover img{
+
+            transform:scale(1.08);
+        }
+
+        .card-content{
+
+            padding:25px;
+        }
+
+        .card-content h2{
+
+            margin-bottom:12px;
+
+            font-size:30px;
+
+            color:#00c6ff;
+        }
+
+        .card-content p{
+
+            color:#ddd;
+
+            line-height:1.6;
+
+            margin-bottom:20px;
+        }
+
+        .visit-btn{
+
+            display:inline-block;
+
+            text-decoration:none;
+
+            padding:12px 22px;
+
+            border-radius:25px;
+
+            background:
+            linear-gradient(
+                to right,
+                #00c6ff,
+                #0072ff
+            );
+
+            color:white;
+
+            font-weight:bold;
+
+            transition:0.3s;
+        }
+
+        .visit-btn:hover{
+
+            transform:scale(1.06);
+        }
+
+        /* FOOTER */
+
+        .footer{
+
+            text-align:center;
+
+            padding:40px 20px;
+
+            color:#ccc;
+
+            background:rgba(0,0,0,0.4);
+
+            margin-top:50px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            .navbar{
+
+                padding:20px;
+            }
+
+            .hero h1{
+
+                font-size:45px;
+            }
+
+            .section-title{
+
+                font-size:40px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Lets explore ✈️
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/" class="nav-btn">
+                🏠 Home
+            </a>
+
+            <a href="#explore" class="nav-btn">
+                🌍 Explore
+            </a>
+
+            <a href="/login" class="nav-btn">
+                🔐 Login
+            </a>
+
+            <a href="/register" class="nav-btn">
+                🚀 Register
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-box">
+
+            <h1>
+                TRIP PLANNER 🌍
+            </h1>
+
+            <p>
+                Discover dreamy destinations, breathtaking mountains,
+                peaceful beaches, royal palaces, beautiful temples,
+                delicious food and unforgettable adventures ✈️
+            </p>
+
+            <div class="buttons">
+
+                <a href="/login" class="main-btn login-btn">
+                    🚀 Login
+                </a>
+
+                <a href="/register" class="main-btn register-btn">
+                    💫 Register
+                </a>
+
+                <a href="#explore" class="main-btn explore-btn">
+                    🌍 Explore States
+                </a>
+
+            </div>
+
+            <div class="quote">
+                “Travel opens your heart and fills your soul.” ✨
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STATES -->
+
+    <section class="explore-section" id="explore">
+
+        <h1 class="section-title">
+            Incredible India 🇮🇳
+        </h1>
+
+        <p class="section-sub">
+            Explore beautiful states and unforgettable destinations ✨
+        </p>
+
+        <div class="states-grid">
+
+            <!-- ANDHRA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/andrapradesh.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Andhra Pradesh</h2>
+
+                    <p>
+                        Famous for Tirupati Temple, beaches,
+                        spicy food and beautiful culture ✨
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Andhra Pradesh`,
+`/static/statepics/andrapradesh.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Andhra Pradesh 🇮🇳</b><br><br>
+
+
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Tirupati Temple<br>
+• Araku Valley<br>
+• Visakhapatnam Beach<br>
+• Borra Caves<br>
+• Amaravati<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Andhra Biryani<br>
+• Gongura Pickle<br>
+• Pesarattu<br>
+• Pulihora<br>
+• Spicy Seafood<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for spiritual temples, beautiful beaches, rich Telugu culture and spicy food 🌶️<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Ugadi<br>
+• Sankranti<br>
+• Brahmotsavam<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Kalamkari Art<br>
+• Kondapalli Toys<br>
+• Handloom Sarees`<br><br>
+
+
+
+)">
+    Explore More
+</a>
+
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Tirupati',
+'/static/citypics/tirupati.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Tirupati 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Attraction</b><br>
+• Sri Venkateswara Temple (Tirumala)<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the most visited pilgrimage destinations in the world and a major spiritual center of India.<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Tirupati Laddu<br>
+• Andhra Meals<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to March 🌤️`
+)"
+class="visit-btn">
+
+🛕 Tirupati
+
+</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Visakhapatnam',
+'/static/citypics/vishakapatnam.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Visakhapatnam 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Attraction</b><br>
+• RK Beach<br>
+• Kailasagiri<br>
+• Submarine Museum<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Popular coastal city known for beaches, hills and beautiful sea views.<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Seafood<br>
+• Andhra Biryani<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌊`
+)"
+class="visit-btn">
+
+🌊 Visakhapatnam
+
+</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Araku Valley',
+'/static/citypics/arakuvalley.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Araku Valley 🌄</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Attraction</b><br>
+• Coffee Plantations<br>
+• Tribal Museum<br>
+• Scenic Valleys<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Beautiful hill station famous for greenery, waterfalls and coffee plantations.<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Tribal Cuisine<br>
+• Fresh Coffee<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to February 🌿`
+)"
+class="visit-btn">
+
+🌄 Araku Valley
+
+</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Amaravati',
+'/static/citypics/amravati.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Amaravati 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Attraction</b><br>
+• Amaravati Stupa<br>
+• Krishna Riverfront<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Historic city known for Buddhist heritage and cultural significance.<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Andhra Meals<br>
+• Pulihora<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March ☀️`
+)"
+class="visit-btn">
+
+🏛️ Amaravati
+
+</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Vijayawada',
+'/static/citypics/vijayawada.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Vijayawada 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Attraction</b><br>
+• Kanaka Durga Temple<br>
+• Prakasam Barrage<br>
+• Bhavani Island<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of Andhra Pradesh's major commercial and cultural cities, located on the banks of the Krishna River.<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Andhra Meals<br>
+• Pulihora<br>
+• Spicy Andhra Biryani<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌤️`
+)"
+class="visit-btn">
+
+🏙️ Vijayawada
+
+</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- ARUNACHAL -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/anurachalpradesh.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Arunachal Pradesh</h2>
+
+                    <p>
+                        Snow mountains, monasteries and
+                        breathtaking valleys 🌄
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Arunachal Pradesh`,
+`/static/statepics/anurachalpradesh.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Arunachal Pradesh 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Tawang Monastery<br>
+• Ziro Valley<br>
+• Sela Pass<br>
+• Namdapha National Park<br>
+• Bomdila<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Thukpa<br>
+• Momos<br>
+• Zan<br>
+• Bamboo Shoot Dishes<br>
+• Gyapa Khazi<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to April ❄️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for snowy mountains, monasteries, peaceful valleys and beautiful tribal culture 🏔️<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Losar Festival<br>
+• Solung Festival<br>
+• Nyokum Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Handwoven Shawls<br>
+• Tribal Handicrafts<br>
+• Bamboo Products`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Tawang',
+'/static/citypics/tawang.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Tawang 🏔️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Tawang Monastery<br>
+• Madhuri Lake<br>
+• Bum La Pass<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Home to India's largest monastery and breathtaking Himalayan views.<br><br>
+
+<b style='color:#ffd700;'>🍛 Local Food</b><br>
+• Thukpa<br>
+• Momos<br>
+• Zan<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to October 🌤️`
+)"
+class="visit-btn">🏔️ Tawang</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ziro',
+'/static/citypics/ziro.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Ziro 🌿</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ziro Valley<br>
+• Pine Hills<br>
+• Apatani Villages<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known for scenic valleys, rice fields and unique Apatani tribal culture.<br><br>
+
+<b style='color:#ffd700;'>🍛 Local Food</b><br>
+• Bamboo Shoot Dishes<br>
+• Thukpa<br>
+• Local Rice Preparations<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to October 🌿`
+)"
+class="visit-btn">🌿 Ziro</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Itanagar',
+'/static/citypics/itanagar.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Itanagar 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ita Fort<br>
+• Ganga Lake<br>
+• Jawaharlal Nehru Museum<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Capital city of Arunachal Pradesh with rich tribal heritage and natural beauty.<br><br>
+
+<b style='color:#ffd700;'>🍛 Local Food</b><br>
+• Momos<br>
+• Thukpa<br>
+• Bamboo Shoot Curry<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April 🌤️`
+)"
+class="visit-btn">🏛️ Itanagar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Bomdila',
+'/static/citypics/bomdila.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Bomdila ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Bomdila Monastery<br>
+• Apple Orchards<br>
+• View Points<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A peaceful hill station offering Himalayan landscapes and Buddhist culture.<br><br>
+
+<b style='color:#ffd700;'>🍛 Local Food</b><br>
+• Momos<br>
+• Thukpa<br>
+• Traditional Tribal Dishes<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to October 🌄`
+)"
+class="visit-btn">⛰️ Bomdila</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Sela Pass',
+'/static/citypics/sela_pass.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Sela Pass 🛣️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Sela Lake<br>
+• Snow Covered Mountains<br>
+• Himalayan Viewpoints<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's highest mountain passes connecting Tawang with the rest of Arunachal Pradesh.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Snowfall, photography and breathtaking mountain scenery.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June & September to November ❄️`
+)"
+class="visit-btn">🛣️ Sela Pass</button>
+                </div>
+
+            </div>
+
+            <!-- ASSAM -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/assam.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Assam</h2>
+
+                    <p>
+                        Tea gardens, Kaziranga National Park
+                        and beautiful rivers 🐘
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Assam`,
+`/static/statepics/assam.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Assam 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Kaziranga National Park<br>
+• Majuli Island<br>
+• Kamakhya Temple<br>
+• Manas National Park<br>
+• Haflong<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Masor Tenga<br>
+• Assam Tea<br>
+• Pitha<br>
+• Duck Curry<br>
+• Khar<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+November to April 🌿<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for tea gardens, wildlife, rivers and rich Assamese culture 🐘<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Bihu Festival<br>
+• Ambubachi Mela<br>
+• Baishagu Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Assam Silk Sarees<br>
+• Tea Products<br>
+• Bamboo Handicrafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kaziranga National Park',
+'/static/citypics/kaziranga.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Kaziranga National Park 🦏</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• One-Horned Rhinoceros Habitat<br>
+• Elephant Safari<br>
+• Jeep Safari<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+UNESCO World Heritage Site famous for the largest population of one-horned rhinoceroses in the world.<br><br>
+
+<b style='color:#ffd700;'>🐘 Wildlife</b><br>
+• Rhinoceros<br>
+• Tiger<br>
+• Wild Buffalo<br>
+• Elephants<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to April 🌿`
+)"
+class="visit-btn">🦏 Kaziranga</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Guwahati',
+'/static/citypics/guwahati.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Guwahati 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kamakhya Temple<br>
+• Umananda Island<br>
+• Brahmaputra River Cruise<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Largest city of Assam and the gateway to Northeast India.<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Assamese Thali<br>
+• Fish Curry<br>
+• Pitha<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April ☀️`
+)"
+class="visit-btn">🏛️ Guwahati</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Majuli',
+'/static/citypics/majuli.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Majuli 🏝️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Satras (Monasteries)<br>
+• Cultural Villages<br>
+• Brahmaputra River Views<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+World's largest river island known for its unique culture and traditions.<br><br>
+
+<b style='color:#ffd700;'>🎭 Cultural Heritage</b><br>
+• Assamese Dance<br>
+• Traditional Art<br>
+• Vaishnav Culture<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌿`
+)"
+class="visit-btn">🏝️ Majuli</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Sivasagar',
+'/static/citypics/sivasagar.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Sivasagar 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Rang Ghar<br>
+• Talatal Ghar<br>
+• Sivasagar Tank<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Historic capital of the Ahom Kingdom with remarkable monuments and heritage sites.<br><br>
+
+<b style='color:#ffd700;'>📜 History</b><br>
+Rich Ahom architecture and centuries-old historical landmarks.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Sivasagar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Haflong',
+'/static/citypics/haflong.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Haflong ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Haflong Lake<br>
+• Jatinga<br>
+• Hill View Points<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The only hill station of Assam, surrounded by beautiful mountains and valleys.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Nature walks, boating and scenic hill views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April 🌤️`
+)"
+class="visit-btn">⛰️ Haflong</button>
+
+                </div>
+
+            </div>
+
+            <!-- BIHAR -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/bihar.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Bihar</h2>
+
+                    <p>
+                        Home of Nalanda University and
+                        rich Indian history 📚
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Bihar`,
+`/static/statepics/bihar.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Bihar 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Bodh Gaya<br>
+• Nalanda University<br>
+• Rajgir<br>
+• Vaishali<br>
+• Patna Sahib<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Litti Chokha<br>
+• Thekua<br>
+• Sattu Paratha<br>
+• Khaja<br>
+• Dal Pitha<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for ancient history, Buddhist heritage and traditional culture 📚<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Chhath Puja<br>
+• Sama Chakeva<br>
+• Sonepur Mela<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Madhubani Paintings<br>
+• Bhagalpuri Silk<br>
+• Handicrafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Bodh Gaya',
+'/static/citypics/bodhgaya.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Bodh Gaya 🕉️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Mahabodhi Temple<br>
+• Bodhi Tree<br>
+• Great Buddha Statue<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The place where Gautama Buddha attained enlightenment. One of the most important Buddhist pilgrimage sites in the world.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+UNESCO World Heritage Site attracting visitors from across the globe.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌿`
+)"
+class="visit-btn">🕉️ Bodh Gaya</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Patna',
+'/static/citypics/patna.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Patna 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Golghar<br>
+• Bihar Museum<br>
+• Takht Sri Patna Sahib<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Capital city of Bihar with a rich historical legacy dating back to ancient Pataliputra.<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Litti Chokha<br>
+• Khaja<br>
+• Sattu Paratha<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February ☀️`
+)"
+class="visit-btn">🏛️ Patna</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Nalanda',
+'/static/citypics/nalanda.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Nalanda 📚</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Nalanda University Ruins<br>
+• Nalanda Archaeological Museum<br>
+• Xuanzang Memorial Hall<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Home to the ancient Nalanda University, one of the world's earliest residential universities.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+A major center of learning and Buddhist studies in ancient India.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 📚`
+)"
+class="visit-btn">📚 Nalanda</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Rajgir',
+'/static/citypics/rajgir.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Rajgir 🌄</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Vishwa Shanti Stupa<br>
+• Griddhakuta Hill<br>
+• Hot Springs<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Ancient city surrounded by hills and closely associated with Buddhism and Jainism.<br><br>
+
+<b style='color:#ffd700;'>🚠 Best Experience</b><br>
+Ropeway ride to Vishwa Shanti Stupa with scenic views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌿`
+)"
+class="visit-btn">🌄 Rajgir</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Vaishali',
+'/static/citypics/vaishali.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Vaishali 🏺</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ashoka Pillar<br>
+• Buddha Stupa<br>
+• Vaishali Museum<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the world's earliest republics and an important center of Buddhism and Jainism.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Associated with Lord Buddha and Lord Mahavira.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏺`
+)"
+class="visit-btn">🏺 Vaishali</button>
+
+                </div>
+
+            </div>
+
+            <!-- CHATTISGARH -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/chattisgarh.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Chhattisgarh</h2>
+
+                    <p>
+                        Waterfalls, forests and tribal culture 🌿
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Chhattisgarh`,
+`/static/statepics/chattisgarh.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Chhattisgarh 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Chitrakote Falls<br>
+• Kanger Valley National Park<br>
+• Bastar<br>
+• Barnawapara Wildlife Sanctuary<br>
+• Sirpur<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Chila<br>
+• Faraa<br>
+• Dubki Kadhi<br>
+• Muthia<br>
+• Aamat<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to February 🌿<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for waterfalls, forests, wildlife and rich tribal culture 🌳<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Bastar Dussehra<br>
+• Hareli Festival<br>
+• Madai Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Bell Metal Handicrafts<br>
+• Bamboo Crafts<br>
+• Tribal Jewellery`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Chitrakote Falls',
+'/static/citypics/chitrakotefalls.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Chitrakote Falls 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Chitrakote Waterfall Viewpoint<br>
+• Indravati River<br>
+• Sunset Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the 'Niagara Falls of India', it is the widest waterfall in the country.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Boating, photography and monsoon views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+July to February 🌿`
+)"
+class="visit-btn">🌊 Chitrakote Falls</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Barnawapara',
+'/static/citypics/barnawapara.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Barnawapara 🦌</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Barnawapara Wildlife Sanctuary<br>
+• Forest Trails<br>
+• Nature Camps<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful wildlife sanctuary rich in forests, birds and wild animals.<br><br>
+
+<b style='color:#ffd700;'>🐾 Wildlife</b><br>
+• Leopard<br>
+• Deer<br>
+• Wild Boar<br>
+• Sloth Bear<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to June 🦌`
+)"
+class="visit-btn">🦌 Barnawapara</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Sirpur',
+'/static/citypics/sirpur.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Sirpur 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Laxman Temple<br>
+• Gandheshwar Temple<br>
+• Ancient Monasteries<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+An important archaeological site showcasing ancient Indian culture and architecture.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Known for Buddhist, Jain and Hindu heritage sites.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🛕 Sirpur</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kanger Valley',
+'/static/citypics/kangervalley.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Kanger Valley 🌳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kutumsar Caves<br>
+• Tirathgarh Falls<br>
+• Dense Forest Trails<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most beautiful national parks known for caves, waterfalls and biodiversity.<br><br>
+
+<b style='color:#ffd700;'>🌿 Nature</b><br>
+Rich forests, rare wildlife and scenic landscapes.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to June 🌲`
+)"
+class="visit-btn">🌳 Kanger Valley</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Bastar',
+'/static/citypics/bastar.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Bastar 🏕️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Bastar Palace<br>
+• Tribal Villages<br>
+• Danteshwari Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Famous for tribal culture, handicrafts, festivals and natural beauty.<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous For</b><br>
+• Bell Metal Crafts<br>
+• Bamboo Handicrafts<br>
+• Tribal Art<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🎉`
+)"
+class="visit-btn">🏕️ Bastar</button>
+                </div>
+
+            </div>
+
+            <!-- DELHI -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/delhi.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Delhi</h2>
+
+                    <p>
+                        India’s capital with street food,
+                        monuments and nightlife 🌆
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Delhi`,
+`/static/statepics/delhi.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Delhi 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• India Gate<br>
+• Red Fort<br>
+• Qutub Minar<br>
+• Lotus Temple<br>
+• Akshardham Temple<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Chole Bhature<br>
+• Butter Chicken<br>
+• Parathas<br>
+• Street Momos<br>
+• Golgappe<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌆<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for historical monuments, shopping markets and delicious street food 🕌<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Diwali<br>
+• Republic Day Parade<br>
+• Qutub Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Handicrafts<br>
+• Traditional Jewellery<br>
+• Sarojini & Chandni Chowk Shopping`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'India Gate',
+'/static/citypics/indiagate.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>India Gate 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• India Gate Memorial<br>
+• Kartavya Path<br>
+• National War Memorial<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most iconic landmarks dedicated to soldiers who sacrificed their lives for the nation.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Evening lights, fountains and patriotic atmosphere.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🇮🇳`
+)"
+class="visit-btn">🇮🇳 India Gate</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Red Fort',
+'/static/citypics/redfort.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Red Fort 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Lahori Gate<br>
+• Diwan-i-Aam<br>
+• Diwan-i-Khas<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+UNESCO World Heritage Site and a symbol of India's rich Mughal history.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Prime Minister hoists the national flag here every Independence Day.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Red Fort</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Qutub Minar',
+'/static/citypics/qutubminar.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Qutub Minar 🗼</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Qutub Minar Tower<br>
+• Iron Pillar<br>
+• Qutub Complex<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The tallest brick minaret in the world and a UNESCO World Heritage Site.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built in the 12th century and one of Delhi's most famous monuments.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🗼`
+)"
+class="visit-btn">🗼 Qutub Minar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Akshardham',
+'/static/citypics/akshardham.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Akshardham 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Akshardham Temple<br>
+• Musical Fountain<br>
+• Cultural Exhibitions<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A magnificent temple complex showcasing Indian culture, spirituality and architecture.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Experience</b><br>
+Beautiful carvings, peaceful surroundings and cultural shows.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+Throughout the Year 🌸`
+)"
+class="visit-btn">🛕 Akshardham</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Lotus Temple',
+'/static/citypics/lotustemple.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Lotus Temple 🌸</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Prayer Hall<br>
+• Lotus Architecture<br>
+• Peace Gardens<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Famous for its unique lotus-shaped design and peaceful atmosphere open to all religions.<br><br>
+
+<b style='color:#ffd700;'>🕊️ Experience</b><br>
+Meditation, silence and beautiful architecture.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌸`
+)"
+class="visit-btn">🌸 Lotus Temple</button>
+
+                </div>
+
+            </div>
+
+            <!-- GOA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/goa.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Goa</h2>
+
+                    <p>
+                        Beaches, parties, cafes and sunsets 🌊
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Goa`,
+`/static/statepics/goa.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Goa 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Baga Beach<br>
+• Calangute Beach<br>
+• Dudhsagar Falls<br>
+• Fort Aguada<br>
+• Basilica of Bom Jesus<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Goan Fish Curry<br>
+• Bebinca<br>
+• Prawn Balchão<br>
+• Vindaloo<br>
+• Cafreal<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+November to February 🌊<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for beaches, nightlife, water sports and Portuguese culture 🌴<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Sunburn Festival<br>
+• Goa Carnival<br>
+• Christmas Celebrations<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Seashell Jewellery<br>
+• Cashew Nuts<br>
+• Beachwear & Handicrafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Chapora Fort',
+'/static/citypics/chaporafort.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Chapora Fort 🏖️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Chapora Fort Viewpoint<br>
+• Vagator Beach<br>
+• Sunset Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A historic Portuguese fort famous for panoramic Arabian Sea views and stunning sunsets.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Photography, trekking and watching the sunset from the fort walls.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🌅`
+)"
+class="visit-btn">🏖️ Chapora Fort</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dudhsagar Falls',
+'/static/citypics/dudhsagarfalls.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Dudhsagar Falls 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Dudhsagar Waterfall<br>
+• Bhagwan Mahavir Sanctuary<br>
+• Trekking Routes<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's tallest waterfalls, surrounded by dense forests and wildlife.<br><br>
+
+<b style='color:#ffd700;'>🌿 Nature</b><br>
+Beautiful monsoon scenery and breathtaking waterfall views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+July to February 🌊`
+)"
+class="visit-btn">🌊 Dudhsagar Falls</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Fort Aguada',
+'/static/citypics/fortaguada.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Fort Aguada 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Aguada Lighthouse<br>
+• Fort Walls<br>
+• Sea Viewpoint<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A 17th-century Portuguese fort known for its architecture and Arabian Sea views.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built to defend Goa from invasions and protect Portuguese territories.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Fort Aguada</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Baga Beach',
+'/static/citypics/bagabeach.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Baga Beach 🎉</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Beach Shacks<br>
+• Water Sports Area<br>
+• Tito's Lane<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Goa's most famous beach for nightlife, parties and water adventures.<br><br>
+
+<b style='color:#ffd700;'>🏄 Activities</b><br>
+• Parasailing<br>
+• Jet Ski<br>
+• Banana Boat Ride<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🎉`
+)"
+class="visit-btn">🎉 Baga Beach</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Calangute Beach',
+'/static/citypics/calangutebeach.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Calangute Beach 🌅</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Calangute Beach Shore<br>
+• Beach Market<br>
+• Water Sports Zone<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Queen of Beaches and one of Goa's most visited attractions.<br><br>
+
+<b style='color:#ffd700;'>🏖️ Best Experience</b><br>
+Beach walks, shopping, water sports and sunset views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🌅`
+)"
+class="visit-btn">🌅 Calangute Beach</button>
+
+                </div>
+
+            </div>
+
+            <!-- GUJRAT -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/gujrat.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Gujarat</h2>
+
+                    <p>
+                        Rann of Kutch, Gir lions and vibrant culture 🦁
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Gujarat`,
+`/static/statepics/gujrat.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Gujarat 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Rann of Kutch<br>
+• Statue of Unity<br>
+• Somnath Temple<br>
+• Gir National Park<br>
+• Dwarka<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Dhokla<br>
+• Thepla<br>
+• Khandvi<br>
+• Fafda Jalebi<br>
+• Undhiyu<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+November to February 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for white desert, vibrant culture, temples and Asiatic lions 🦁<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Navratri<br>
+• Rann Utsav<br>
+• International Kite Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Bandhani Sarees<br>
+• Handicrafts<br>
+• Kutchi Embroidery`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Statue of Unity',
+'/static/citypics/statueofunity.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Statue of Unity 🗽</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Statue of Unity<br>
+• Valley of Flowers<br>
+• Sardar Sarovar Dam<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The world's tallest statue dedicated to Sardar Vallabhbhai Patel, standing at 182 meters.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Viewing Gallery, Light & Sound Show and Riverfront Views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌿`
+)"
+class="visit-btn">🗽 Statue of Unity</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dwarka',
+'/static/citypics/dwarka.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Dwarka 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Dwarkadhish Temple<br>
+• Bet Dwarka<br>
+• Gomti Ghat<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the Char Dham pilgrimage sites and the ancient kingdom of Lord Krishna.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+One of the most sacred Hindu pilgrimage destinations in India.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Dwarka</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Gir National Park',
+'/static/citypics/girnationalpark.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Gir National Park 🦁</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Gir Safari<br>
+• Kamleshwar Dam<br>
+• Devalia Safari Park<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The only place in the world where Asiatic Lions can be seen in the wild.<br><br>
+
+<b style='color:#ffd700;'>🐾 Wildlife</b><br>
+• Asiatic Lion<br>
+• Leopard<br>
+• Hyena<br>
+• Deer Species<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+December to March 🦁`
+)"
+class="visit-btn">🦁 Gir National Park</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Rann of Kutch',
+'/static/citypics/rannofkutch.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Rann of Kutch 🏜️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• White Desert<br>
+• Kutch Festival<br>
+• Kala Dungar<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The world's largest salt desert, famous for its white landscape and cultural festivals.<br><br>
+
+<b style='color:#ffd700;'>🎉 Best Experience</b><br>
+Rann Utsav, Camel Rides and Moonlight Desert Views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🌕`
+)"
+class="visit-btn">🏜️ Rann of Kutch</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Somnath Temple',
+'/static/citypics/somnathtemple.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Somnath Temple 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Somnath Jyotirlinga Temple<br>
+• Triveni Sangam<br>
+• Somnath Beach<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the 12 sacred Jyotirlingas of Lord Shiva and among India's most revered temples.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+A major pilgrimage destination with centuries of history and faith.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Somnath Temple</button>
+
+                </div>
+
+            </div>
+
+            <!-- HARYANA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/haryana.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Haryana</h2>
+
+                    <p>
+                        Heritage sites and modern city vibes 🏙️
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Haryana`,
+`/static/statepics/haryana.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Haryana 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Kurukshetra<br>
+• Sultanpur Bird Sanctuary<br>
+• Pinjore Gardens<br>
+• Morni Hills<br>
+• Kingdom of Dreams<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Bajra Khichdi<br>
+• Kadhi Pakora<br>
+• Hara Dhania Cholia<br>
+• Singri Ki Sabzi<br>
+• Lassi<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌾<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for rich agriculture, historical places and vibrant Haryanvi culture 🚜<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Baisakhi<br>
+• Surajkund Mela<br>
+• Teej Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Handloom Products<br>
+• Phulkari Work<br>
+• Traditional Juttis`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kurukshetra',
+'/static/citypics/kurukshetra.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Kurukshetra 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Brahma Sarovar<br>
+• Jyotisar<br>
+• Sannihit Sarovar<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The sacred land where the Mahabharata war was fought and where Lord Krishna delivered the Bhagavad Gita.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+One of India's most important pilgrimage destinations with deep historical and religious significance.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Kurukshetra</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Sultanpur Bird Sanctuary',
+'/static/citypics/sultanpurbirdsanctuary.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Sultanpur Bird Sanctuary 🦅</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Bird Watching Towers<br>
+• Nature Trails<br>
+• Wetland Area<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A paradise for bird lovers, home to hundreds of resident and migratory bird species.<br><br>
+
+<b style='color:#ffd700;'>🐦 Wildlife</b><br>
+• Flamingos<br>
+• Pelicans<br>
+• Cranes<br>
+• Kingfishers<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🦅`
+)"
+class="visit-btn">🦅 Sultanpur Bird Sanctuary</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Morni Hills',
+'/static/citypics/mornihills.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Morni Hills ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Tikkar Taal<br>
+• Morni Fort<br>
+• Adventure Trails<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The only hill station of Haryana known for its scenic beauty and peaceful environment.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Trekking, boating and enjoying panoramic hill views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to March ⛰️`
+)"
+class="visit-btn">⛰️ Morni Hills</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Pinjore Gardens',
+'/static/citypics/pinjoregardens.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Pinjore Gardens 🌺</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Mughal Gardens<br>
+• Japanese Garden<br>
+• Historic Structures<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful Mughal-style garden famous for its fountains, greenery and historical charm.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Evening fountain shows and peaceful garden walks.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌺`
+)"
+class="visit-btn">🌺 Pinjore Gardens</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Surajkund',
+'/static/citypics/surajkund.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Surajkund 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Surajkund Lake<br>
+• Surajkund Crafts Mela<br>
+• Cultural Complex<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Famous for the internationally renowned Surajkund International Crafts Mela and rich cultural heritage.<br><br>
+
+<b style='color:#ffd700;'>🎉 Best Experience</b><br>
+Traditional handicrafts, cultural performances and food festivals.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+February (during Surajkund Mela) 🎊`
+)"
+class="visit-btn">🌊 Surajkund</button>
+
+                </div>
+
+            </div>
+
+            <!-- HIMACHAL -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/himachal.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Himachal Pradesh</h2>
+
+                    <p>
+                        Snow mountains, Manali and peaceful nature ❄️
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Himachal Pradesh`,
+`/static/statepics/himachal.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Himachal Pradesh 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Manali<br>
+• Shimla<br>
+• Dharamshala<br>
+• Spiti Valley<br>
+• Dalhousie<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Siddu<br>
+• Madra<br>
+• Dham<br>
+• Babru<br>
+• Chha Gosht<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+March to June & December to February ❄️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for snow mountains, hill stations, adventure sports and peaceful nature 🏔️<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Kullu Dussehra<br>
+• Losar Festival<br>
+• Winter Carnival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Woollen Shawls<br>
+• Kullu Caps<br>
+• Handmade Wooden Crafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Shimla',
+'/static/citypics/shimla.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Shimla 🏔️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• The Ridge<br>
+• Mall Road<br>
+• Jakhoo Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The capital of Himachal Pradesh, famous for colonial architecture and scenic mountain views.<br><br>
+
+<b style='color:#ffd700;'>🌲 Best Experience</b><br>
+Shopping on Mall Road and enjoying the beautiful Himalayan landscapes.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June & December to February ❄️`
+)"
+class="visit-btn">🏔️ Shimla</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Manali',
+'/static/citypics/manali.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Manali 🌄</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Solang Valley<br>
+• Rohtang Pass<br>
+• Hadimba Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most popular hill stations known for adventure sports and snow-covered mountains.<br><br>
+
+<b style='color:#ffd700;'>🏂 Activities</b><br>
+• Skiing<br>
+• Paragliding<br>
+• River Rafting<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to June 🌄`
+)"
+class="visit-btn">🌄 Manali</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dharamshala',
+'/static/citypics/dharamshala.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Dharamshala 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• McLeod Ganj<br>
+• Namgyal Monastery<br>
+• Bhagsu Waterfall<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the residence of the Dalai Lama and famous for Tibetan culture and spirituality.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+A peaceful destination blending Tibetan traditions with Himalayan beauty.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June 🌿`
+)"
+class="visit-btn">🛕 Dharamshala</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Spiti Valley',
+'/static/citypics/spitivalley.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Spiti Valley 🏜️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Key Monastery<br>
+• Chandratal Lake<br>
+• Kaza<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A cold desert mountain valley famous for dramatic landscapes and ancient monasteries.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Road trips, stargazing and exploring remote Himalayan villages.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+May to October 🏜️`
+)"
+class="visit-btn">🏜️ Spiti Valley</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dalhousie',
+'/static/citypics/dalhousie.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Dalhousie 🌲</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Khajjiar<br>
+• Panchpula<br>
+• Dainkund Peak<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A charming hill station known for pine forests, colonial architecture and breathtaking views.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Nature walks, mountain views and visiting Mini Switzerland of India (Khajjiar).<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June & September to November 🌲`
+)"
+class="visit-btn">🌲 Dalhousie</button>
+
+                </div>
+
+            </div>
+
+            <!-- JAMMU -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/jammukashmir.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Jammu & Kashmir</h2>
+
+                    <p>
+                        Heaven on Earth with lakes and snowy beauty 🏔️
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Jammu & Kashmir`,
+`/static/statepics/jammukashmir.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Jammu & Kashmir 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Srinagar<br>
+• Gulmarg<br>
+• Pahalgam<br>
+• Sonmarg<br>
+• Dal Lake<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Rogan Josh<br>
+• Kashmiri Pulao<br>
+• Gushtaba<br>
+• Kahwa Tea<br>
+• Dum Aloo<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+March to October & December for snowfall ❄️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for snowy mountains, lakes, valleys and breathtaking natural beauty 🏔️<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Tulip Festival<br>
+• Lohri<br>
+• Navroz Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Pashmina Shawls<br>
+• Dry Fruits<br>
+• Kashmiri Carpets`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Srinagar',
+'/static/citypics/srinagar.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Srinagar 🌸</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Mughal Gardens<br>
+• Shalimar Bagh<br>
+• Nishat Bagh<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The summer capital of Jammu & Kashmir, famous for its beautiful gardens, lakes and houseboats.<br><br>
+
+<b style='color:#ffd700;'>🚤 Best Experience</b><br>
+Shikara rides, houseboat stays and enjoying Kashmir's natural beauty.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+April to October 🌸`
+)"
+class="visit-btn">🌸 Srinagar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Gulmarg',
+'/static/citypics/gulmarg.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Gulmarg 🏔️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Gulmarg Gondola<br>
+• Apharwat Peak<br>
+• Golf Course<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most famous skiing destinations with breathtaking snow-covered mountains.<br><br>
+
+<b style='color:#ffd700;'>🏂 Activities</b><br>
+• Skiing<br>
+• Snowboarding<br>
+• Gondola Ride<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+December to March ❄️`
+)"
+class="visit-btn">🏔️ Gulmarg</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Pahalgam',
+'/static/citypics/pahalgam.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Pahalgam 🌲</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Betaab Valley<br>
+• Aru Valley<br>
+• Lidder River<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A picturesque valley known for lush greenery, rivers and scenic landscapes.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Horse riding, river rafting and nature photography.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to October 🌲`
+)"
+class="visit-btn">🌲 Pahalgam</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Sonmarg',
+'/static/citypics/sonmarg.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Sonmarg ❄️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Thajiwas Glacier<br>
+• Zoji La Pass<br>
+• Sindh River<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Meadow of Gold, surrounded by glaciers and majestic Himalayan peaks.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Trekking, glacier visits and mountain photography.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+May to September 🏔️`
+)"
+class="visit-btn">❄️ Sonmarg</button>
+<br><br>
+<button
+onclick="openCityPopup(
+'Dal Lake',
+'/static/citypics/dallake.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Dal Lake ⛵</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Floating Market<br>
+• Houseboats<br>
+• Shikara Rides<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The most iconic lake of Kashmir, famous for its floating gardens and traditional houseboats.<br><br>
+
+<b style='color:#ffd700;'>🚤 Best Experience</b><br>
+Shikara rides during sunrise and sunset with stunning mountain views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+April to October ⛵`
+)"
+class="visit-btn">⛵ Dal Lake</button>
+
+                </div>
+
+            </div>
+
+            <!-- JHARKHAND -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/jharkhand.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Jharkhand</h2>
+
+                    <p>
+                        Waterfalls, forests and natural beauty 🌿
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Jharkhand`,
+`/static/statepics/jharkhand.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Jharkhand 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Hundru Falls<br>
+• Dassam Falls<br>
+• Betla National Park<br>
+• Parasnath Hills<br>
+• Ranchi Lake<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Dhuska<br>
+• Rugra<br>
+• Chilka Roti<br>
+• Handia<br>
+• Bamboo Shoot Dishes<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌿<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for waterfalls, forests, wildlife and tribal culture 🌳<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Sarhul Festival<br>
+• Karam Festival<br>
+• Tusu Parab<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Tribal Handicrafts<br>
+• Bamboo Products<br>
+• Dokra Art`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Hundru Falls',
+'/static/citypics/hundrufalls.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Hundru Falls 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Hundru Waterfall<br>
+• View Point<br>
+• Picnic Area<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the highest waterfalls in Jharkhand, formed by the Subarnarekha River.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Enjoying the waterfall views, photography and nature walks.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+July to February 🌿`
+)"
+class="visit-btn">🌊 Hundru Falls</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dassam Falls',
+'/static/citypics/dassamfalls.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Dassam Falls 💦</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Dassam Waterfall<br>
+• Viewing Deck<br>
+• Nature Trails<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A spectacular waterfall on the Kanchi River, famous for its powerful cascades.<br><br>
+
+<b style='color:#ffd700;'>🌿 Nature</b><br>
+Surrounded by forests and beautiful landscapes perfect for relaxation.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+August to January 💦`
+)"
+class="visit-btn">💦 Dassam Falls</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Betla National Park',
+'/static/citypics/betlanationalpark.avif',
+`<b style='font-size:22px;color:#00c6ff;'>Betla National Park 🐘</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Jungle Safari<br>
+• Betla Fort<br>
+• Watch Towers<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's earliest tiger reserves, known for rich wildlife and dense forests.<br><br>
+
+<b style='color:#ffd700;'>🐾 Wildlife</b><br>
+• Elephants<br>
+• Tigers<br>
+• Leopards<br>
+• Deer Species<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🐘`
+)"
+class="visit-btn">🐘 Betla National Park</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Parasnath Hill',
+'/static/citypics/parashnathhills.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Parasnath Hill ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Jain Temples<br>
+• Hill Trek Route<br>
+• Scenic Viewpoints<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The highest mountain peak in Jharkhand and one of the holiest pilgrimage sites for Jains.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+A sacred destination associated with several Jain Tirthankaras.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March ⛰️`
+)"
+class="visit-btn">⛰️ Parasnath Hill</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ranchi',
+'/static/citypics/ranchi.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Ranchi 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Rock Garden<br>
+• Tagore Hill<br>
+• Ranchi Lake<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The capital city of Jharkhand, known as the City of Waterfalls and natural beauty.<br><br>
+
+<b style='color:#ffd700;'>🌆 Best Experience</b><br>
+Exploring parks, lakes and nearby waterfalls around the city.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏙️`
+)"
+class="visit-btn">🏙️ Ranchi</button>
+                </div>
+
+            </div>
+
+            <!-- KARNATAKA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/karnataka.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Karnataka</h2>
+
+                    <p>
+                        Bangalore, palaces and coffee hills ☕
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Karnataka`,
+`/static/statepics/karnataka.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Karnataka 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Bangalore<br>
+• Mysore Palace<br>
+• Coorg<br>
+• Hampi<br>
+• Jog Falls<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Mysore Pak<br>
+• Bisi Bele Bath<br>
+• Ragi Mudde<br>
+• Neer Dosa<br>
+• Mangalore Buns<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for IT hubs, palaces, coffee plantations and historical sites ☕<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Mysore Dasara<br>
+• Karaga Festival<br>
+• Ugadi<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Mysore Silk Sarees<br>
+• Sandalwood Products<br>
+• Coffee & Spices`
+)">
+    Explore More
+</a>
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Bangalore',
+'/static/citypics/bangalore.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Bangalore 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Cubbon Park<br>
+• Lalbagh Botanical Garden<br>
+• Bangalore Palace<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Silicon Valley of India and famous for its technology industry, parks and pleasant weather.<br><br>
+
+<b style='color:#ffd700;'>🌆 Best Experience</b><br>
+Exploring gardens, cafes and modern city attractions.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🌿`
+)"
+class="visit-btn">🏙️ Bangalore</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Mysore',
+'/static/citypics/mysore.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Mysore 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Mysore Palace<br>
+• Chamundi Hills<br>
+• Brindavan Gardens<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the City of Palaces and famous for its royal heritage and grand architecture.<br><br>
+
+<b style='color:#ffd700;'>🎉 Famous For</b><br>
+• Mysore Dasara Festival<br>
+• Mysore Silk<br>
+• Mysore Pak<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Mysore</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Hampi',
+'/static/citypics/hampi.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Hampi 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Virupaksha Temple<br>
+• Vittala Temple<br>
+• Stone Chariot<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A UNESCO World Heritage Site known for the magnificent ruins of the Vijayanagara Empire.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+One of India's most important archaeological and historical destinations.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🛕`
+)"
+class="visit-btn">🛕 Hampi</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Coorg',
+'/static/citypics/coorg.avif',
+`<b style='font-size:22px;color:#00c6ff;'>Coorg 🌿</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Abbey Falls<br>
+• Raja's Seat<br>
+• Dubare Elephant Camp<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Scotland of India, famous for coffee plantations, hills and natural beauty.<br><br>
+
+<b style='color:#ffd700;'>☕ Famous For</b><br>
+• Coffee Estates<br>
+• Misty Hills<br>
+• Scenic Landscapes<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌿`
+)"
+class="visit-btn">🌿 Coorg</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Jog Falls',
+'/static/citypics/jogfalls.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Jog Falls 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Jog Falls Viewpoint<br>
+• Sharavathi River<br>
+• Watkins Platform<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the highest waterfalls in India and among Karnataka's most famous natural attractions.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Monsoon views, photography and scenic nature walks.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+July to December 🌊`
+)"
+class="visit-btn">🌊 Jog Falls</button>
+
+                </div>
+
+            </div>
+
+            <!-- KERELA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/kerela.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Kerala</h2>
+
+                    <p>
+                        Backwaters, beaches and green paradise 🌴
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Kerala`,
+`/static/statepics/kerela.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Kerala 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Munnar<br>
+• Alleppey Backwaters<br>
+• Kochi<br>
+• Wayanad<br>
+• Kovalam Beach<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Appam with Stew<br>
+• Kerala Sadya<br>
+• Puttu & Kadala Curry<br>
+• Malabar Biryani<br>
+• Banana Chips<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+September to March 🌴<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for backwaters, beaches, greenery and Ayurvedic treatments 🌊<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Onam<br>
+• Thrissur Pooram<br>
+• Vishu<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Spices<br>
+• Kasavu Sarees<br>
+• Coconut Handicrafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Munnar',
+'/static/citypics/munnar.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Munnar ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Tea Gardens<br>
+• Eravikulam National Park<br>
+• Mattupetty Dam<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful hill station famous for tea plantations, misty mountains and cool climate.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Tea garden walks, mountain views and nature photography.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to March ⛰️`
+)"
+class="visit-btn">⛰️ Munnar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Alleppey',
+'/static/citypics/alleppey.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Alleppey 🚤</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Backwaters<br>
+• Houseboats<br>
+• Alappuzha Beach<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Venice of the East, famous for its scenic backwaters and houseboat cruises.<br><br>
+
+<b style='color:#ffd700;'>🚤 Best Experience</b><br>
+Houseboat stay through Kerala backwaters.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🚤`
+)"
+class="visit-btn">🚤 Alleppey</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kochi',
+'/static/citypics/kochi.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Kochi 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Fort Kochi<br>
+• Chinese Fishing Nets<br>
+• Mattancherry Palace<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A historic port city blending colonial heritage, culture and modern life.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+One of India's oldest trading ports.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Kochi</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Wayanad',
+'/static/citypics/wayanad.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Wayanad 🌿</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Edakkal Caves<br>
+• Soochipara Falls<br>
+• Banasura Sagar Dam<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful hill district known for forests, waterfalls, wildlife and scenic landscapes.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Trekking, cave exploration, wildlife spotting and nature photography.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to May 🌿`
+)"
+class="visit-btn">🌿 Wayanad</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kovalam',
+'/static/citypics/kovalam.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Kovalam 🏖️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Lighthouse Beach<br>
+• Hawah Beach<br>
+• Samudra Beach<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of Kerala's most famous beach destinations known for golden sands and relaxing atmosphere.<br><br>
+
+<b style='color:#ffd700;'>🌅 Best Experience</b><br>
+Sunset views, beach walks and water activities.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to March 🏖️`
+)"
+class="visit-btn">🏖️ Kovalam</button>
+
+                </div>
+
+            </div>
+
+            <!-- MAHARASTRA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/maharastra.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Maharashtra</h2>
+
+                    <p>
+                        Mumbai nightlife and historical forts 🌃
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Maharashtra`,
+`/static/statepics/maharastra.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Maharashtra 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Mumbai<br>
+• Gateway of India<br>
+• Lonavala<br>
+• Ajanta Ellora Caves<br>
+• Mahabaleshwar<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Vada Pav<br>
+• Misal Pav<br>
+• Pav Bhaji<br>
+• Puran Poli<br>
+• Modak<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌆<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for Bollywood, nightlife, beaches, forts and vibrant city life 🎬<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Ganesh Chaturthi<br>
+• Gudi Padwa<br>
+• Kala Ghoda Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Paithani Sarees<br>
+• Kolhapuri Chappals<br>
+• Handcrafted Jewellery`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Mumbai',
+'/static/citypics/mumbai.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Mumbai 🌆</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Marine Drive<br>
+• Juhu Beach<br>
+• Chhatrapati Shivaji Maharaj Terminus<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The financial capital of India, famous for Bollywood, nightlife and iconic landmarks.<br><br>
+
+<b style='color:#ffd700;'>🌆 Best Experience</b><br>
+Marine Drive at night, local street food and city life.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🌆`
+)"
+class="visit-btn">🌆 Mumbai</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ajanta & Ellora Caves',
+'/static/citypics/ajantaellore.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Ajanta & Ellora Caves 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ajanta Caves<br>
+• Ellora Caves<br>
+• Kailasa Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+UNESCO World Heritage Sites famous for ancient rock-cut caves, sculptures and paintings.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Among the finest examples of ancient Indian art and architecture.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Ajanta & Ellora Caves</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Lonavala',
+'/static/citypics/lonavala.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Lonavala 🚂</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Tiger Point<br>
+• Bhushi Dam<br>
+• Karla Caves<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful hill station known for green valleys, waterfalls and pleasant weather.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Monsoon drives, trekking and scenic viewpoints.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+June to February 🚂`
+)"
+class="visit-btn">🚂 Lonavala</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Mahabaleshwar',
+'/static/citypics/mahabaleshwar.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Mahabaleshwar ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Arthur Seat Point<br>
+• Venna Lake<br>
+• Elephant Head Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A famous hill station known for strawberry farms, valleys and panoramic views.<br><br>
+
+<b style='color:#ffd700;'>🍓 Famous For</b><br>
+Fresh strawberries and scenic mountain landscapes.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to June ⛰️`
+)"
+class="visit-btn">⛰️ Mahabaleshwar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Gateway of India',
+'/static/citypics/gatewayofindia.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Gateway of India 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Gateway Monument<br>
+• Arabian Sea Waterfront<br>
+• Ferry Point to Elephanta Caves<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most iconic monuments and a major symbol of Mumbai.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Photography, sea views and evening walks near the waterfront.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌊`
+)"
+class="visit-btn">🌊 Gateway of India</button>
+
+                </div>
+
+            </div>
+
+            <!-- MP -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/mp.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Madhya Pradesh</h2>
+
+                    <p>
+                        Heart of India with temples and wildlife 🐅
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Madhya Pradesh`,
+`/static/statepics/mp.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Madhya Pradesh 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Khajuraho Temples<br>
+• Ujjain Mahakal<br>
+• Pachmarhi<br>
+• Sanchi Stupa<br>
+• Kanha National Park<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Poha Jalebi<br>
+• Dal Bafla<br>
+• Bhutte Ka Kees<br>
+• Sabudana Khichdi<br>
+• Mawa Bati<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌿<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for temples, wildlife, historical monuments and natural beauty 🐅<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Khajuraho Dance Festival<br>
+• Lokrang Festival<br>
+• Diwali & Navratri Celebrations<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Chanderi Sarees<br>
+• Maheshwari Sarees<br>
+• Tribal Handicrafts`
+)">
+    Explore More
+</a>
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ujjain',
+'/static/citypics/ujjain.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Ujjain 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Mahakaleshwar Temple<br>
+• Ram Ghat<br>
+• Kal Bhairav Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the seven sacred cities of India and home to the famous Mahakaleshwar Jyotirlinga.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+A major pilgrimage destination and host of the grand Simhastha Kumbh Mela.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Ujjain</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Khajuraho',
+'/static/citypics/khajuraho.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Khajuraho 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Western Group of Temples<br>
+• Kandariya Mahadev Temple<br>
+• Light & Sound Show<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A UNESCO World Heritage Site famous for its magnificent temple architecture and sculptures.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built by the Chandela dynasty between the 9th and 12th centuries.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Khajuraho</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Pachmarhi',
+'/static/citypics/pachmarhi.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Pachmarhi ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Bee Falls<br>
+• Dhupgarh<br>
+• Jata Shankar Cave<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Queen of Satpura, famous for waterfalls, caves and scenic hills.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Nature walks, sunset views and exploring caves.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to June ⛰️`
+)"
+class="visit-btn">⛰️ Pachmarhi</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Sanchi Stupa',
+'/static/citypics/sanchi.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Sanchi Stupa ☸️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Great Stupa<br>
+• Sanchi Museum<br>
+• Buddhist Monuments<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the oldest stone structures in India and a UNESCO World Heritage Site.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+An important Buddhist pilgrimage site built by Emperor Ashoka.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March ☸️`
+)"
+class="visit-btn">☸️ Sanchi Stupa</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kanha National Park',
+'/static/citypics/kanha.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Kanha National Park 🐅</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kanha Safari Zone<br>
+• Bamni Dadar<br>
+• Kanha Museum<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's finest tiger reserves and the inspiration behind Rudyard Kipling's Jungle Book.<br><br>
+
+<b style='color:#ffd700;'>🐾 Wildlife</b><br>
+• Bengal Tiger<br>
+• Barasingha<br>
+• Leopard<br>
+• Wild Dog<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to June 🐅`
+)"
+class="visit-btn">🐅 Kanha National Park</button>
+                </div>
+
+            </div>
+
+            <!-- MANIPUR -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/manipur.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Manipur</h2>
+
+                    <p>
+                        Floating lake and beautiful landscapes 🌊
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Manipur`,
+`/static/statepics/manipur.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Manipur 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Loktak Lake<br>
+• Kangla Fort<br>
+• Ima Keithel Market<br>
+• Shirui Hills<br>
+• Keibul Lamjao National Park<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Eromba<br>
+• Chamthong<br>
+• Kangshoi<br>
+• Ngari Dishes<br>
+• Chak Hao Kheer<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to April 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for floating lake, scenic beauty, classical dance and rich traditions 🌊<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Yaoshang Festival<br>
+• Lai Haraoba<br>
+• Sangai Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Handwoven Shawls<br>
+• Bamboo Crafts<br>
+• Black Pottery`
+)">
+    Explore More
+</a>
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Loktak Lake',
+'/static/citypics/loktaklake.png',
+`<b style='font-size:22px;color:#00c6ff;'>Loktak Lake 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Floating Phumdis<br>
+• Sendra Island<br>
+• Loktak View Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The largest freshwater lake in Northeast India, famous for its floating islands called Phumdis.<br><br>
+
+<b style='color:#ffd700;'>🚤 Best Experience</b><br>
+Boating, photography and enjoying the floating landscape.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌊`
+)"
+class="visit-btn">🌊 Loktak Lake</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kangla Fort',
+'/static/citypics/kanglafort.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Kangla Fort 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kangla Museum<br>
+• Kangla Sha Statues<br>
+• Ancient Fort Complex<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The historic seat of Manipur's rulers and one of the most important heritage sites of the state.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+A symbol of Manipuri history, culture and traditions.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Kangla Fort</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Shirui Hills',
+'/static/citypics/shiruihills.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Shirui Hills ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Shirui Peak<br>
+• Shirui Lily Habitat<br>
+• Trekking Trails<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Famous for the rare Shirui Lily flower which blooms only in these hills.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Trekking, nature photography and mountain views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+April to June 🌸`
+)"
+class="visit-btn">⛰️ Shirui Hills</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Keibul Lamjao National Park',
+'/static/citypics/keibullamjao.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Keibul Lamjao National Park 🦌</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Floating National Park<br>
+• Wildlife Watch Towers<br>
+• Loktak Wetlands<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The world's only floating national park, located on Loktak Lake.<br><br>
+
+<b style='color:#ffd700;'>🐾 Wildlife</b><br>
+• Sangai Deer<br>
+• Otters<br>
+• Water Birds<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to March 🦌`
+)"
+class="visit-btn">🦌 Keibul Lamjao</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ima Keithel',
+'/static/citypics/imakeithel.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Ima Keithel 🛍️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Mothers Market<br>
+• Traditional Handicraft Shops<br>
+• Local Food Stalls<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The world's largest all-women market, run entirely by women vendors.<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous For</b><br>
+Traditional handicrafts, textiles and Manipuri culture.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+Throughout the Year 🛍️`
+)"
+class="visit-btn">🛍️ Ima Keithel</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- MEGHALAYA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/meghalaya.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Meghalaya</h2>
+
+                    <p>
+                        Living root bridges and waterfalls 🌧️
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Meghalaya`,
+`/static/statepics/meghalaya.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Meghalaya 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Shillong<br>
+• Cherrapunji<br>
+• Dawki River<br>
+• Living Root Bridges<br>
+• Elephant Falls<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Jadoh<br>
+• Tungrymbai<br>
+• Dohneiiong<br>
+• Pukhlein<br>
+• Nakham Bitchi<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to April 🌧️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for waterfalls, clouds, caves and living root bridges 🌿<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Wangala Festival<br>
+• Shad Suk Mynsiem<br>
+• Nongkrem Dance Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Bamboo Handicrafts<br>
+• Cane Products<br>
+• Traditional Shawls`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Shillong',
+'/static/citypics/shillong.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Shillong 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ward's Lake<br>
+• Shillong Peak<br>
+• Police Bazaar<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Scotland of the East, famous for rolling hills, pleasant weather and vibrant culture.<br><br>
+
+<b style='color:#ffd700;'>🎶 Famous For</b><br>
+Music culture, scenic beauty and colonial charm.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to May 🏙️`
+)"
+class="visit-btn">🏙️ Shillong</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Cherrapunji',
+'/static/citypics/cherrapunji.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Cherrapunji 🌧️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Seven Sisters Falls<br>
+• Mawsmai Cave<br>
+• Eco Park<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the wettest places on Earth, known for waterfalls, caves and lush greenery.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Exploring caves, waterfalls and misty landscapes.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to May 🌧️`
+)"
+class="visit-btn">🌧️ Cherrapunji</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dawki',
+'/static/citypics/dawki.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Dawki 💎</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Umngot River<br>
+• Dawki Bridge<br>
+• Boating Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Famous for the crystal-clear Umngot River where boats appear to float on glass.<br><br>
+
+<b style='color:#ffd700;'>🚣 Best Experience</b><br>
+Boating in the transparent waters and photography.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to April 💎`
+)"
+class="visit-btn">💎 Dawki</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Living Root Bridge',
+'/static/citypics/livingrootbridge.png',
+`<b style='font-size:22px;color:#00c6ff;'>Living Root Bridge 🌉</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Double Decker Root Bridge<br>
+• Nongriat Village<br>
+• Trekking Trails<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Unique natural bridges made from the roots of rubber trees by local Khasi tribes.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Trekking through forests and witnessing living engineering wonders.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April 🌉`
+)"
+class="visit-btn">🌉 Living Root Bridge</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Elephant Falls',
+'/static/citypics/elephantfalls.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Elephant Falls 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Upper Falls<br>
+• Middle Falls<br>
+• Lower Falls<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of Meghalaya's most famous waterfalls, known for its three-tiered cascading beauty.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Nature photography, waterfall views and peaceful surroundings.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to May 🌊`
+)"
+class="visit-btn">🌊 Elephant Falls</button>
+
+                </div>
+
+            </div>
+
+            <!-- MIZORAM -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/mizoram.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Mizoram</h2>
+
+                    <p>
+                        Peaceful hills and stunning landscapes 🌄
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Mizoram`,
+`/static/statepics/mizoram.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Mizoram 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Aizawl<br>
+• Vantawng Falls<br>
+• Reiek Hills<br>
+• Tamdil Lake<br>
+• Phawngpui Blue Mountain<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Bai<br>
+• Vawksa Rep<br>
+• Bamboo Shoot Dishes<br>
+• Sawhchiar<br>
+• Chhum Han<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌄<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for peaceful hills, green landscapes and rich tribal culture 🌿<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Chapchar Kut<br>
+• Mim Kut<br>
+• Pawl Kut<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Handwoven Shawls<br>
+• Bamboo Crafts<br>
+• Traditional Mizo Dresses`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Aizawl',
+'/static/citypics/aizawl.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Aizawl 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Solomon's Temple<br>
+• Durtlang Hills<br>
+• Mizoram State Museum<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The capital of Mizoram, famous for beautiful hill views, clean surroundings and rich tribal culture.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Enjoying panoramic hill views and exploring local culture.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏙️`
+)"
+class="visit-btn">🏙️ Aizawl</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Vantawng Falls',
+'/static/citypics/vantawngfalls.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Vantawng Falls 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Vantawng Waterfall View Point<br>
+• Nearby Forest Area<br>
+• Nature Trails<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The highest waterfall in Mizoram and one of the state's most spectacular natural attractions.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Photography and enjoying the waterfall surrounded by lush greenery.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to February 🌊`
+)"
+class="visit-btn">🌊 Vantawng Falls</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Reiek Hills',
+'/static/citypics/reiek.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Reiek Hills ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Reiek Peak<br>
+• Traditional Mizo Village<br>
+• Trekking Routes<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful hill destination offering breathtaking views of valleys and mountains.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Trekking, nature walks and enjoying sunrise views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March ⛰️`
+)"
+class="visit-btn">⛰️ Reiek Hills</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Tam Dil Lake',
+'/static/citypics/tamdillake.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Tam Dil Lake 🚣</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Tam Dil Lake<br>
+• Boating Area<br>
+• Picnic Spots<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A serene natural lake surrounded by forests and peaceful landscapes.<br><br>
+
+<b style='color:#ffd700;'>🚣 Best Experience</b><br>
+Boating, picnics and enjoying nature.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April 🚣`
+)"
+class="visit-btn">🚣 Tam Dil Lake</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Phawngpui Blue Mountain',
+'/static/citypics/phawngpui.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Phawngpui Blue Mountain 🏔️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Phawngpui Peak<br>
+• National Park Area<br>
+• Scenic Viewpoints<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The highest mountain peak in Mizoram, known as the Blue Mountain and rich in biodiversity.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Trekking, camping and panoramic mountain views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to April 🏔️`
+)"
+class="visit-btn">🏔️ Phawngpui Blue Mountain</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- NAGALAND -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/nagaland.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Nagaland</h2>
+
+                    <p>
+                        Tribal culture and scenic mountains ⛰️
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Nagaland`,
+`/static/statepics/nagaland.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Nagaland 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Kohima<br>
+• Dzukou Valley<br>
+• Mokokchung<br>
+• Japfu Peak<br>
+• Khonoma Village<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Smoked Pork<br>
+• Bamboo Shoot Dishes<br>
+• Axone<br>
+• Galho<br>
+• Naga Chilli Dishes<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to May ⛰️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for tribal culture, scenic mountains and colorful festivals 🌄<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Hornbill Festival<br>
+• Moatsu Festival<br>
+• Sekrenyi Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Tribal Jewellery<br>
+• Bamboo Handicrafts<br>
+• Handwoven Shawls`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kohima',
+'/static/citypics/kohima.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Kohima 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kohima War Cemetery<br>
+• State Museum<br>
+• Cathedral Church<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The capital of Nagaland, known for its rich tribal culture, scenic hills and historical importance.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Famous for the historic Battle of Kohima during World War II.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to May 🏙️`
+)"
+class="visit-btn">🏙️ Kohima</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dzukou Valley',
+'/static/citypics/dzukouvalley.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Dzukou Valley ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Dzukou Valley Trek<br>
+• Seasonal Flower Fields<br>
+• Valley View Points<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of Northeast India's most beautiful valleys, famous for its rolling green hills and seasonal flowers.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Trekking, camping and enjoying breathtaking landscapes.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+June to September 🌸`
+)"
+class="visit-btn">⛰️ Dzukou Valley</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Khonoma Village',
+'/static/citypics/khonomavillage.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Khonoma Village 🏡</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Green Village Trails<br>
+• Terraced Fields<br>
+• Heritage Sites<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+India's first green village, known for conservation efforts and traditional Naga culture.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Exploring tribal traditions and eco-friendly village life.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April 🏡`
+)"
+class="visit-btn">🏡 Khonoma Village</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Japfu Peak',
+'/static/citypics/japfupeak.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Japfu Peak 🏔️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Japfu Peak Summit<br>
+• Rhododendron Trails<br>
+• Scenic Viewpoints<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The second-highest peak in Nagaland, famous for trekking and stunning mountain views.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Sunrise trekking and panoramic views of surrounding hills.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April 🏔️`
+)"
+class="visit-btn">🏔️ Japfu Peak</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Mokokchung',
+'/static/citypics/mokokchung.png',
+`<b style='font-size:22px;color:#00c6ff;'>Mokokchung 🌿</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Longkhum Village<br>
+• Ungma Village<br>
+• District View Points<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the cultural heartland of the Ao Naga tribe and famous for its traditions and scenic beauty.<br><br>
+
+<b style='color:#ffd700;'>🎭 Cultural Experience</b><br>
+Traditional festivals, tribal heritage and local handicrafts.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to May 🌿`
+)"
+class="visit-btn">🌿 Mokokchung</button>
+
+                </div>
+
+            </div>
+
+            <!-- ODISHA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/odisha.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Odisha</h2>
+
+                    <p>
+                        Jagannath Temple and rich traditions 🛕
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Odisha`,
+`/static/statepics/odisha.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Odisha 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Jagannath Temple<br>
+• Konark Sun Temple<br>
+• Chilika Lake<br>
+• Puri Beach<br>
+• Udayagiri Caves<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Dalma<br>
+• Pakhala Bhata<br>
+• Chhena Poda<br>
+• Rasabali<br>
+• Macha Ghanta<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to February 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for ancient temples, beaches, classical dance and rich traditions 🛕<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Rath Yatra<br>
+• Konark Dance Festival<br>
+• Durga Puja<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Pattachitra Paintings<br>
+• Sambalpuri Sarees<br>
+• Silver Filigree Work`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Jagannath Temple',
+'/static/citypics/jagannathtemple.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Jagannath Temple 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Main Temple Complex<br>
+• Anand Bazaar<br>
+• Gundicha Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the Char Dham pilgrimage sites and among the most sacred Hindu temples in India.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+Dedicated to Lord Jagannath and famous for the grand Rath Yatra festival.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Jagannath Temple</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Puri Beach',
+'/static/citypics/puribeach.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Puri Beach 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Golden Beach<br>
+• Swargadwar Beach<br>
+• Beach Market<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most famous beaches known for golden sands and beautiful sunrise views.<br><br>
+
+<b style='color:#ffd700;'>🌅 Best Experience</b><br>
+Beach walks, sunrise photography and local seafood.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🌊`
+)"
+class="visit-btn">🌊 Puri Beach</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Konark Sun Temple',
+'/static/citypics/konarksuntemple.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Konark Sun Temple ☀️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Sun Temple Complex<br>
+• Konark Museum<br>
+• Chandrabhaga Beach<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A UNESCO World Heritage Site famous for its magnificent chariot-shaped architecture.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built in the 13th century and dedicated to the Sun God Surya.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March ☀️`
+)"
+class="visit-btn">☀️ Konark Sun Temple</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Chilika Lake',
+'/static/citypics/chilikalake.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Chilika Lake 🐬</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Satapada<br>
+• Nalabana Bird Sanctuary<br>
+• Kalijai Island<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Asia's largest brackish water lagoon, famous for dolphins and migratory birds.<br><br>
+
+<b style='color:#ffd700;'>🐬 Wildlife</b><br>
+• Irrawaddy Dolphins<br>
+• Migratory Birds<br>
+• Aquatic Species<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🐬`
+)"
+class="visit-btn">🐬 Chilika Lake</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Udayagiri Caves',
+'/static/citypics/udayagiricaves.avif',
+`<b style='font-size:22px;color:#00c6ff;'>Udayagiri Caves 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Rani Gumpha<br>
+• Hathi Gumpha<br>
+• Ancient Jain Caves<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Ancient rock-cut caves known for beautiful carvings and historical significance.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built during the reign of King Kharavela and associated with Jain heritage.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Udayagiri Caves</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- PUNJAB -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/punjab.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Punjab</h2>
+
+                    <p>
+                        Golden Temple and delicious food 💛
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Punjab`,
+`/static/statepics/punjab.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Punjab 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Golden Temple<br>
+• Wagah Border<br>
+• Jallianwala Bagh<br>
+• Anandpur Sahib<br>
+• Rock Garden<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Butter Chicken<br>
+• Sarson Da Saag & Makki Di Roti<br>
+• Chole Bhature<br>
+• Lassi<br>
+• Amritsari Kulcha<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌾<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for vibrant culture, bhangra, delicious food and Sikh heritage 💛<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Baisakhi<br>
+• Lohri<br>
+• Gurpurab Celebrations<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Phulkari Dupattas<br>
+• Punjabi Juttis<br>
+• Traditional Handicrafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Golden Temple',
+'/static/citypics/goldentemple.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Golden Temple 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Harmandir Sahib<br>
+• Amrit Sarovar<br>
+• Akal Takht<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The holiest shrine of Sikhism, famous for its golden architecture and peaceful atmosphere.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+Millions of devotees visit every year and enjoy the world's largest free community kitchen (Langar).<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Golden Temple</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Wagah Border',
+'/static/citypics/wagahborder.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Wagah Border 🌾</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Wagah Border Gate<br>
+• Beating Retreat Ceremony<br>
+• Viewing Gallery<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The famous border crossing between India and Pakistan known for its energetic flag-lowering ceremony.<br><br>
+
+<b style='color:#ffd700;'>🇮🇳 Best Experience</b><br>
+Witnessing the patriotic Beating Retreat ceremony in the evening.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌾`
+)"
+class="visit-btn">🌾 Wagah Border</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Anandpur Sahib',
+'/static/citypics/anandpursahib.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Anandpur Sahib 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Takht Sri Keshgarh Sahib<br>
+• Virasat-e-Khalsa Museum<br>
+• Anandgarh Fort<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the most sacred Sikh pilgrimage sites and birthplace of the Khalsa Panth.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Founded by Guru Tegh Bahadur and closely associated with Guru Gobind Singh Ji.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Anandpur Sahib</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Rock Garden',
+'/static/citypics/rockgarden.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Rock Garden 🌸</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Sculpture Gardens<br>
+• Waterfalls<br>
+• Art Installations<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A unique garden created entirely from industrial and household waste materials.<br><br>
+
+<b style='color:#ffd700;'>🎨 Best Experience</b><br>
+Exploring creative sculptures, pathways and beautiful waterfalls.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌸`
+)"
+class="visit-btn">🌸 Rock Garden</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Jallianwala Bagh',
+'/static/citypics/jallianwalabagh.avif',
+`<b style='font-size:22px;color:#00c6ff;'>Jallianwala Bagh 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Martyrs Memorial<br>
+• Eternal Flame<br>
+• Historic Bullet Marks<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most important historical sites commemorating the victims of the 1919 Jallianwala Bagh massacre.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+A symbol of India's freedom struggle and sacrifice for independence.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Jallianwala Bagh</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- RAJASTHAN -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/rajasthan.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Rajasthan</h2>
+
+                    <p>
+                        Royal palaces, deserts and forts 🏰
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Rajasthan`,
+`/static/statepics/rajasthan.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Rajasthan 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Jaipur<br>
+• Udaipur<br>
+• Jaisalmer Fort<br>
+• Hawa Mahal<br>
+• Mount Abu<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Dal Baati Churma<br>
+• Gatte Ki Sabzi<br>
+• Laal Maas<br>
+• Ker Sangri<br>
+• Ghewar<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🏜️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for royal palaces, deserts, forts and colorful culture 🏰<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Pushkar Fair<br>
+• Desert Festival<br>
+• Teej Festival<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Bandhani Sarees<br>
+• Mojaris<br>
+• Rajasthani Handicrafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Jaipur',
+'/static/citypics/jaipur.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Jaipur 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• City Palace<br>
+• Amber Fort<br>
+• Jal Mahal<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Pink City of India, famous for royal palaces, forts and rich Rajasthani culture.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Exploring historic forts, colorful markets and traditional cuisine.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Jaipur</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Udaipur Palace',
+'/static/citypics/udaipur.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Udaipur Palace 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• City Palace<br>
+• Lake Pichola<br>
+• Jag Mandir<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the City of Lakes and famous for its royal palaces and romantic scenery.<br><br>
+
+<b style='color:#ffd700;'>👑 Royal Experience</b><br>
+Boat rides, palace visits and beautiful sunset views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to March 🌊`
+)"
+class="visit-btn">🌊 Udaipur Palace</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Jaisalmer',
+'/static/citypics/jaisalmer.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Jaisalmer 🏜️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Jaisalmer Fort<br>
+• Patwon Ki Haveli<br>
+• Sam Sand Dunes<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Golden City, famous for desert landscapes and yellow sandstone architecture.<br><br>
+
+<b style='color:#ffd700;'>🐪 Best Experience</b><br>
+Camel safari, desert camping and cultural performances.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏜️`
+)"
+class="visit-btn">🏜️ Jaisalmer</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Hawa Mahal',
+'/static/citypics/hawamahal.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Hawa Mahal 🌬️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Hawa Mahal Facade<br>
+• City Palace Area<br>
+• Bapu Bazaar<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of Jaipur's most iconic monuments, known for its unique honeycomb-shaped windows.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built in 1799 for royal women to observe city life without being seen.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌬️`
+)"
+class="visit-btn">🌬️ Hawa Mahal</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Mount Abu',
+'/static/citypics/mountabu.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Mount Abu ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Nakki Lake<br>
+• Guru Shikhar<br>
+• Dilwara Temples<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Rajasthan's only hill station, famous for cool weather, lakes and scenic mountain views.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Boating, sightseeing and enjoying the peaceful hill atmosphere.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to June ⛰️`
+)"
+class="visit-btn">⛰️ Mount Abu</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- SIKKIM -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/sikkim.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Sikkim</h2>
+
+                    <p>
+                        Himalayan beauty and peaceful monasteries 🏔️
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Sikkim`,
+`/static/statepics/sikkim.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Sikkim 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Gangtok<br>
+• Tsomgo Lake<br>
+• Nathula Pass<br>
+• Yumthang Valley<br>
+• Pelling<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Momos<br>
+• Thukpa<br>
+• Gundruk<br>
+• Phagshapa<br>
+• Sel Roti<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+March to June & September to December 🏔️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Famous for Himalayan beauty, monasteries, snow mountains and peaceful vibes ❄️<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Losar Festival<br>
+• Saga Dawa<br>
+• Pang Lhabsol<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Tibetan Carpets<br>
+• Prayer Flags<br>
+• Handmade Woolen Clothes`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Gangtok',
+'/static/citypics/gangtok.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Gangtok 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• MG Marg<br>
+• Rumtek Monastery<br>
+• Tashi View Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The capital of Sikkim, famous for its clean streets, monasteries and stunning Himalayan views.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Exploring monasteries, local markets and mountain viewpoints.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June & September to November 🏙️`
+)"
+class="visit-btn">🏙️ Gangtok</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Tsomgo Lake',
+'/static/citypics/tsomgolake.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Tsomgo Lake 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Tsomgo Lake View Point<br>
+• Yak Riding Area<br>
+• Snow Covered Surroundings<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful glacial lake located at high altitude and surrounded by snow-capped mountains.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Yak rides, photography and enjoying the mountain scenery.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+April to June & October to December 🌊`
+)"
+class="visit-btn">🌊 Tsomgo Lake</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Nathula Pass',
+'/static/citypics/nathulapass.avif',
+`<b style='font-size:22px;color:#00c6ff;'>Nathula Pass 🏔️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Indo-China Border<br>
+• Baba Harbhajan Singh Temple<br>
+• Snow Covered Roads<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the highest motorable mountain passes in India connecting Sikkim with Tibet.<br><br>
+
+<b style='color:#ffd700;'>🇮🇳 Historical Importance</b><br>
+An important part of the ancient Silk Route.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+May to October 🏔️`
+)"
+class="visit-btn">🏔️ Nathula Pass</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Yumthang Valley',
+'/static/citypics/yumthangvalley.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Yumthang Valley 🌸</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Valley of Flowers<br>
+• Hot Springs<br>
+• Snow Covered Landscapes<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Valley of Flowers, famous for colorful blooms and breathtaking scenery.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Nature walks, flower viewing and photography.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+April to June 🌸`
+)"
+class="visit-btn">🌸 Yumthang Valley</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Pelling',
+'/static/citypics/pelling.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Pelling 🌄</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Sky Walk<br>
+• Pemayangtse Monastery<br>
+• Kanchenjunga View Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful hill town known for spectacular views of Mount Kanchenjunga.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Watching sunrise over the Himalayas and visiting monasteries.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to May & September to November 🌄`
+)"
+class="visit-btn">🌄 Pelling</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- TAMIL -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/tamilnadu.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Tamil Nadu</h2>
+
+                    <p>
+                        Ancient temples and rich South culture 🛕
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Tamil Nadu`,
+`/static/statepics/tamilnadu.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Tamil Nadu 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Chennai<br>
+• Ooty<br>
+• Kodaikanal<br>
+• Madurai Meenakshi Temple<br>
+• Rameshwaram<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Dosa<br>
+• Idli<br>
+• Sambar<br>
+• Pongal<br>
+• Filter Coffee<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Rich Dravidian culture, ancient temples, classical dance and beautiful hill stations 🛕<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Pongal Festival<br>
+• Tamil New Year (Puthandu)<br>
+• Karthigai Deepam<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Silk Sarees (Kanchipuram)<br>
+• Bronze Idols<br>
+• Handicrafts`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Chennai',
+'/static/citypics/chennai.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Chennai 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Marina Beach<br>
+• Kapaleeshwarar Temple<br>
+• Fort St. George<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The capital of Tamil Nadu, famous for beaches, temples, culture and South Indian cuisine.<br><br>
+
+<b style='color:#ffd700;'>🌅 Best Experience</b><br>
+Enjoying Marina Beach and exploring Tamil culture.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🌊`
+)"
+class="visit-btn">🌊 Chennai</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ooty',
+'/static/citypics/ooty.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Ooty ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ooty Lake<br>
+• Botanical Garden<br>
+• Doddabetta Peak<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Queen of Hill Stations, famous for tea gardens and pleasant weather.<br><br>
+
+<b style='color:#ffd700;'>🌿 Best Experience</b><br>
+Toy Train ride, boating and sightseeing.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to June ⛰️`
+)"
+class="visit-btn">⛰️ Ooty</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Rameshwaram',
+'/static/citypics/rameshwaram.avif',
+`<b style='font-size:22px;color:#00c6ff;'>Rameshwaram 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ramanathaswamy Temple<br>
+• Dhanushkodi Beach<br>
+• Pamban Bridge<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the holiest pilgrimage destinations in India and part of the Char Dham Yatra.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+Deeply connected with Lord Rama and Hindu mythology.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to April 🛕`
+)"
+class="visit-btn">🛕 Rameshwaram</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Meenakshi Temple',
+'/static/citypics/meenakshitemple.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Meenakshi Temple 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Temple Complex<br>
+• Thousand Pillar Hall<br>
+• Golden Lotus Tank<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of India's most magnificent temples, famous for colorful towers and Dravidian architecture.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+A masterpiece of South Indian temple architecture located in Madurai.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Meenakshi Temple</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kodaikanal Lake',
+'/static/citypics/kodaikanal.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Kodaikanal Lake 🚣</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kodaikanal Lake<br>
+• Bryant Park<br>
+• Coaker's Walk<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful star-shaped lake located in the famous hill station of Kodaikanal.<br><br>
+
+<b style='color:#ffd700;'>🚣 Best Experience</b><br>
+Boating, cycling and enjoying the cool mountain climate.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to June 🚣`
+)"
+class="visit-btn">🚣 Kodaikanal Lake</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- TELENGANA -->
+
+            <div class="state-card">
+
+                <img src="static/statepics/telengana.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Telangana</h2>
+
+                    <p>
+                        Hyderabad biryani and historical places 🍛
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Telangana`,
+`/static/statepics/telengana.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Telangana 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Hyderabad<br>
+• Charminar<br>
+• Golconda Fort<br>
+• Ramoji Film City<br>
+• Warangal Fort<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Hyderabadi Biryani<br>
+• Haleem<br>
+• Mirchi ka Salan<br>
+• Double Ka Meetha<br>
+• Sarva Pindi<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to February 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Rich Nizami culture, historic forts, IT hub Hyderabad and delicious biryani ❤️<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Bonalu Festival<br>
+• Bathukamma Festival<br>
+• Eid Celebrations<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Pearls (Hyderabad)<br>
+• Bangles (Lad Bazaar)<br>
+• Bidri Craft`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Hyderabad',
+'/static/citypics/hyderabad.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Hyderabad 🏙️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Hussain Sagar Lake<br>
+• Birla Mandir<br>
+• Chowmahalla Palace<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The capital of Telangana, famous for its rich history, technology hub and world-famous Hyderabadi Biryani.<br><br>
+
+<b style='color:#ffd700;'>🍽️ Best Experience</b><br>
+Exploring historic monuments and tasting authentic Hyderabadi cuisine.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🏙️`
+)"
+class="visit-btn">🏙️ Hyderabad</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Charminar',
+'/static/citypics/charminar.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Charminar 🕌</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Charminar Monument<br>
+• Laad Bazaar<br>
+• Mecca Masjid<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The most iconic landmark of Hyderabad, known for its beautiful architecture and historic significance.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built in 1591 by Muhammad Quli Qutb Shah.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🕌`
+)"
+class="visit-btn">🕌 Charminar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Golconda Fort',
+'/static/citypics/golcondafort.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Golconda Fort 🏰</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Main Fort Complex<br>
+• Royal Palaces<br>
+• Sound & Light Show<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A magnificent fort famous for its acoustic architecture and diamond trade history.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Once the capital of the Qutb Shahi dynasty and home of famous diamonds.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏰`
+)"
+class="visit-btn">🏰 Golconda Fort</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ramoji Film City',
+'/static/citypics/ramojifilmcity.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Ramoji Film City 🎬</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Film Sets<br>
+• Adventure Park<br>
+• Live Shows<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The world's largest integrated film studio complex recognized by Guinness World Records.<br><br>
+
+<b style='color:#ffd700;'>🎥 Best Experience</b><br>
+Movie sets, entertainment shows and behind-the-scenes film production tours.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+Throughout the Year 🎬`
+)"
+class="visit-btn">🎬 Ramoji Film City</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Warangal Fort',
+'/static/citypics/warangalfort.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Warangal Fort 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Warangal Fort Ruins<br>
+• Kakatiya Kala Thoranam<br>
+• Ancient Stone Structures<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A historic fort showcasing the glory and architectural brilliance of the Kakatiya dynasty.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built during the 13th century and an important heritage site of Telangana.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🏛️`
+)"
+class="visit-btn">🏛️ Warangal Fort</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- TRIPURA -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/tripura.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Tripura</h2>
+
+                    <p>
+                        Temples, lakes and beautiful greenery 🌿
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Tripura`,
+`/static/statepics/tripura.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Tripura 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Ujjayanta Palace<br>
+• Neermahal<br>
+• Tripura Sundari Temple<br>
+• Jampui Hills<br>
+• Unakoti<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Mui Borok<br>
+• Berma<br>
+• Bamboo Shoot Curry<br>
+• Wahan Mosdeng<br>
+• Chakhwi<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Beautiful lakes, royal palaces, hill ranges and rich tribal culture 🌿<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Kharchi Festival<br>
+• Garia Puja<br>
+• Ker Puja<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Handwoven Bamboo Crafts<br>
+• Tribal Handicrafts<br>
+• Traditional Textiles`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ujjayanta Palace',
+'/static/citypics/ujjayantapalace.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Ujjayanta Palace 👑</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Royal Palace Museum<br>
+• Palace Gardens<br>
+• Heritage Galleries<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A magnificent royal palace that served as the residence of Tripura's kings and is now a state museum.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+One of the most important landmarks representing Tripura's royal heritage.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 👑`
+)"
+class="visit-btn">👑 Ujjayanta Palace</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Neermahal',
+'/static/citypics/neermahal.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Neermahal 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Water Palace<br>
+• Rudrasagar Lake<br>
+• Boating Area<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The only water palace in Eastern India, beautifully located in the middle of Rudrasagar Lake.<br><br>
+
+<b style='color:#ffd700;'>🚤 Best Experience</b><br>
+Boat rides and stunning sunset views around the palace.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🌊`
+)"
+class="visit-btn">🌊 Neermahal</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Tripura Sundari Temple',
+'/static/citypics/tripurasundaritemple.jpeg',
+`<b style='font-size:22px;color:#00c6ff;'>Tripura Sundari Temple 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Main Temple Complex<br>
+• Kalyan Sagar Lake<br>
+• Temple Courtyard<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the 51 Shakti Peethas and among the most sacred temples in India.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+Dedicated to Goddess Tripura Sundari and visited by thousands of devotees every year.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Tripura Sundari Temple</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Jampui Hills',
+'/static/citypics/jampuihills.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Jampui Hills ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Orange Gardens<br>
+• Sunrise View Points<br>
+• Hill Villages<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The highest hill range in Tripura, famous for pleasant weather and orange orchards.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Watching sunrise and enjoying panoramic mountain views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to April ⛰️`
+)"
+class="visit-btn">⛰️ Jampui Hills</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Unakoti',
+'/static/citypics/unakoti.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Unakoti 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Rock Carvings<br>
+• Ancient Sculptures<br>
+• Waterfalls & Forest Trails<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Famous for massive rock-cut sculptures and ancient Hindu carvings dating back centuries.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+One of the most remarkable archaeological and religious sites in Northeast India.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Unakoti</button>
+
+                </div>
+
+            </div>
+
+            <!-- UP -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/uttarpradesh.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Uttar Pradesh</h2>
+
+                    <p>
+                        Taj Mahal, Varanasi and rich heritage 🕌
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Uttar Pradesh`,
+`/static/statepics/uttarpradesh.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Uttar Pradesh 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Taj Mahal (Agra)<br>
+• Varanasi Ghats<br>
+• Ayodhya<br>
+• Lucknow<br>
+• Mathura-Vrindavan<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Tunde Kebab<br>
+• Petha (Agra)<br>
+• Kachori Sabzi<br>
+• Awadhi Biryani<br>
+• Lassi<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Land of heritage, spirituality, Mughal architecture and holy rivers Ganga-Yamuna 🛕<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Diwali in Ayodhya<br>
+• Holi in Mathura-Vrindavan<br>
+• Dev Deepawali (Varanasi)<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Banarasi Silk Sarees<br>
+• Handmade Carpets<br>
+• Chikan Embroidery (Lucknow)`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Taj Mahal',
+'/static/citypics/tajmahal.avif',
+`<b style='font-size:22px;color:#00c6ff;'>Taj Mahal 🤍</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Main Mausoleum<br>
+• Mughal Gardens<br>
+• Yamuna River View<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the Seven Wonders of the World and India's most famous monument of love.<br><br>
+
+<b style='color:#ffd700;'>📜 Historical Importance</b><br>
+Built by Emperor Shah Jahan in memory of Mumtaz Mahal.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🤍`
+)"
+class="visit-btn">🤍 Taj Mahal</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Varanasi',
+'/static/citypics/varanasi.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Varanasi 🕉️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kashi Vishwanath Temple<br>
+• Dashashwamedh Ghat<br>
+• Assi Ghat<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the oldest living cities in the world and the spiritual capital of India.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Experience</b><br>
+Witnessing the famous Ganga Aarti on the ghats.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🕉️`
+)"
+class="visit-btn">🕉️ Varanasi</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Ayodhya',
+'/static/citypics/ayodhya.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Ayodhya 🚩</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Ram Mandir<br>
+• Hanuman Garhi<br>
+• Saryu Ghat<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Believed to be the birthplace of Lord Rama and one of India's holiest cities.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+A major pilgrimage destination for devotees from across the world.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🚩`
+)"
+class="visit-btn">🚩 Ayodhya</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Lucknow',
+'/static/citypics/lucknow.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Lucknow 🏛️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Bara Imambara<br>
+• Rumi Darwaza<br>
+• Chota Imambara<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the City of Nawabs, famous for architecture, culture and cuisine.<br><br>
+
+<b style='color:#ffd700;'>🍽️ Famous For</b><br>
+Tunday Kebabs, Awadhi cuisine and royal heritage.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🏛️`
+)"
+class="visit-btn">🏛️ Lucknow</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Mathura Vrindavan',
+'/static/citypics/mathuravrindavan.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Mathura Vrindavan 🎶</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Krishna Janmabhoomi<br>
+• Prem Mandir<br>
+• Banke Bihari Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The sacred land associated with Lord Krishna's birth and childhood.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Experience</b><br>
+Temple darshan, Holi celebrations and devotional atmosphere.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🎶`
+)"
+class="visit-btn">🎶 Mathura Vrindavan</button>
+
+                </div>
+
+            </div>
+
+            <!-- UTTRAKHAND -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/uttrakhand.jpeg">
+
+                <div class="card-content">
+
+                    <h2>Uttarakhand</h2>
+
+                    <p>
+                        Mountains, temples and adventure sports 🏕️
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`Uttarakhand`,
+`/static/statepics/uttarakhand.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>Uttarakhand 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Nainital<br>
+• Mussoorie<br>
+• Rishikesh<br>
+• Haridwar<br>
+• Kedarnath<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Kafuli<br>
+• Aloo Ke Gutke<br>
+• Chainsoo<br>
+• Bhatt ki Churkani<br>
+• Bal Mithai<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+March to June & September to November 🌄<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Known as “Devbhoomi”, famous for Himalayas, temples, rivers Ganga & Yamuna and adventure sports 🏔️<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Kumbh Mela (Haridwar)<br>
+• Ganga Dussehra<br>
+• Nanda Devi Raj Jat<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Woolen Clothes<br>
+• Rudraksha Beads<br>
+• Handmade Candles`
+)">
+    Explore More
+</a>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Nainital',
+'/static/citypics/nainital.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Nainital 🌊</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Naini Lake<br>
+• Naina Devi Temple<br>
+• Snow View Point<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A beautiful hill station built around the famous Naini Lake and surrounded by green mountains.<br><br>
+
+<b style='color:#ffd700;'>🚣 Best Experience</b><br>
+Boating on Naini Lake and enjoying scenic mountain views.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June & September to November 🌊`
+)"
+class="visit-btn">🌊 Nainital</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Mussoorie',
+'/static/citypics/mussoorie.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Mussoorie ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kempty Falls<br>
+• Gun Hill<br>
+• Mall Road<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Queen of Hills, famous for pleasant weather and breathtaking Himalayan views.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Cable car rides, waterfalls and sunset viewpoints.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June ⛰️`
+)"
+class="visit-btn">⛰️ Mussoorie</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Rishikesh',
+'/static/citypics/rishikesh.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Rishikesh 🕉️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Laxman Jhula<br>
+• Ram Jhula<br>
+• Triveni Ghat<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Yoga Capital of the World and famous for adventure sports and spirituality.<br><br>
+
+<b style='color:#ffd700;'>🌊 Best Experience</b><br>
+River rafting, yoga sessions and Ganga Aarti.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+September to April 🕉️`
+)"
+class="visit-btn">🕉️ Rishikesh</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Haridwar',
+'/static/citypics/haridwar.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Haridwar 🙏</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Har Ki Pauri<br>
+• Mansa Devi Temple<br>
+• Chandi Devi Temple<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the holiest cities in India and an important gateway to the Char Dham Yatra.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Experience</b><br>
+Witnessing the magnificent Ganga Aarti at Har Ki Pauri.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🙏`
+)"
+class="visit-btn">🙏 Haridwar</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kedarnath',
+'/static/citypics/kedarnath.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Kedarnath 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Kedarnath Temple<br>
+• Bhairavnath Temple<br>
+• Vasuki Tal Trek<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the twelve Jyotirlingas of Lord Shiva and among the most sacred pilgrimage sites in India.<br><br>
+
+<b style='color:#ffd700;'>🏔️ Spiritual Experience</b><br>
+Temple darshan amidst the majestic Himalayan mountains.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+May to June & September to October 🛕`
+)"
+class="visit-btn">🛕 Kedarnath</button>
+
+
+                </div>
+
+            </div>
+
+            <!-- WEST BENGAL -->
+
+            <div class="state-card">
+
+                <img src="/static/statepics/westbengal.jpeg">
+
+                <div class="card-content">
+
+                    <h2>West Bengal</h2>
+
+                    <p>
+                        Darjeeling tea gardens and Kolkata culture ☕
+                    </p>
+
+                    <a href="javascript:void(0)" 
+class="visit-btn"
+onclick="openPopup(
+`West Bengal`,
+`/static/statepics/westbengal.jpeg`,
+`<b style='font-size:22px;color:#00c6ff;'>West Bengal 🇮🇳</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places</b><br>
+• Kolkata<br>
+• Darjeeling<br>
+• Sundarbans<br>
+• Howrah Bridge<br>
+• Victoria Memorial<br><br>
+
+<b style='color:#ffd700;'>🍛 Famous Food</b><br>
+• Rosogolla<br>
+• Sandesh<br>
+• Macher Jhol<br>
+• Mishti Doi<br>
+• Kathi Roll<br><br>
+
+<b style='color:#ffd700;'>✨ Best Time To Visit</b><br>
+October to March 🌤️<br><br>
+
+<b style='color:#ffd700;'>💖 Speciality</b><br>
+Cultural capital of India, famous for literature, sweets, tea gardens and Royal Bengal Tiger 🐅<br><br>
+
+<b style='color:#ffd700;'>🎉 Popular Festivals</b><br>
+• Durga Puja<br>
+• Kali Puja<br>
+• Poila Boishakh (Bengali New Year)<br><br>
+
+<b style='color:#ffd700;'>🛍️ Famous Shopping Items</b><br>
+• Bengali Sarees (Tant & Baluchari)<br>
+• Darjeeling Tea<br>
+• Terracotta Crafts`
+)">
+    Explore More
+</a>
+
+
+
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Kolkata',
+'/static/citypics/kolkata.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Kolkata 🌆</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Victoria Memorial<br>
+• Park Street<br>
+• Indian Museum<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+Known as the Cultural Capital of India, famous for literature, art, heritage buildings and vibrant festivals.<br><br>
+
+<b style='color:#ffd700;'>🎭 Cultural Experience</b><br>
+Durga Puja celebrations, Bengali cuisine and colonial architecture.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to February 🌆`
+)"
+class="visit-btn">🌆 Kolkata</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Darjeeling',
+'/static/citypics/darjeeling.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Darjeeling ⛰️</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Tiger Hill<br>
+• Batasia Loop<br>
+• Darjeeling Himalayan Railway<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+A world-famous hill station known for tea gardens and breathtaking views of Kanchenjunga.<br><br>
+
+<b style='color:#ffd700;'>🌄 Best Experience</b><br>
+Watching sunrise over the Himalayas and riding the Toy Train.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+March to June & September to November ⛰️`
+)"
+class="visit-btn">⛰️ Darjeeling</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Sundarbans',
+'/static/citypics/sundarbans.webp',
+`<b style='font-size:22px;color:#00c6ff;'>Sundarbans 🐅</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Mangrove Forests<br>
+• Sajnekhali Watch Tower<br>
+• Sudhanyakhali Watch Tower<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+The largest mangrove forest in the world and home to the famous Royal Bengal Tiger.<br><br>
+
+<b style='color:#ffd700;'>🦁 Wildlife</b><br>
+• Royal Bengal Tiger<br>
+• Crocodiles<br>
+• Spotted Deer<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+November to February 🐅`
+)"
+class="visit-btn">🐅 Sundarbans</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Howrah Bridge',
+'/static/citypics/howrahbridge.jpg',
+`<b style='font-size:22px;color:#00c6ff;'>Howrah Bridge 🌉</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Howrah Bridge View Point<br>
+• Hooghly River Front<br>
+• Mullick Ghat Flower Market<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the busiest cantilever bridges in the world and a symbol of Kolkata's identity.<br><br>
+
+<b style='color:#ffd700;'>📸 Best Experience</b><br>
+Night views, riverfront walks and photography.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🌉`
+)"
+class="visit-btn">🌉 Howrah Bridge</button>
+
+<br><br>
+
+<button
+onclick="openCityPopup(
+'Dakshineswar Temple',
+'/static/citypics/dakshineswar.png',
+`<b style='font-size:22px;color:#00c6ff;'>Dakshineswar Temple 🛕</b><br><br>
+
+<b style='color:#ffd700;'>🌍 Famous Places To Visit</b><br>
+• Main Kali Temple<br>
+• Hooghly River Ghat<br>
+• Temple Complex<br><br>
+
+<b style='color:#ffd700;'>✨ Speciality</b><br>
+One of the most famous Kali temples in India and closely associated with Sri Ramakrishna Paramahansa.<br><br>
+
+<b style='color:#ffd700;'>🙏 Spiritual Importance</b><br>
+A major pilgrimage site attracting devotees from across the country.<br><br>
+
+<b style='color:#ffd700;'>📅 Best Time To Visit</b><br>
+October to March 🛕`
+)"
+class="visit-btn">🛕 Dakshineswar Temple</button>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        ✨ Made with love for dream travelers ✈️🌍
+
+    </div>
+<!-- POPUP START -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-box">
+
+        <span class="close-btn" onclick="closePopup()">
+            ✖
+        </span>
+
+        <img id="popup-img">
+
+        <h1 id="popup-title"></h1>
+
+        <p id="popup-info"></p>
+
+    </div>
+
+</div>
+
+<style>
+
+.popup{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.75);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+    padding:20px;
+}
+
+.popup-box{
+
+    width:90%;
+    max-width:700px;
+
+    max-height:90vh;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:30px;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    animation:popupShow 0.4s ease;
+
+    position:relative;
+
+    border:1px solid rgba(255,255,255,0.2);
+}
+.popup-box::-webkit-scrollbar{
+
+    width:8px;
+}
+
+.popup-box::-webkit-scrollbar-thumb{
+
+    background:#00c6ff;
+
+    border-radius:20px;
+}
+@keyframes popupShow{
+
+    from{
+
+        transform:scale(0.7);
+        opacity:0;
+    }
+
+    to{
+
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.popup-box img{
+
+    width:100%;
+    height:400px;
+
+    object-fit:contain;
+    background: #111;
+}
+
+.popup-box h1{
+
+    padding:20px 25px 10px;
+
+    color:#00c6ff;
+
+    font-size:38px;
+}
+
+.popup-box p{
+
+    padding:0 25px 30px;
+
+    color:#eee;
+
+    line-height:1.8;
+
+    font-size:18px;
+
+    text-align: left;
+}
+
+.close-btn{
+
+    position:absolute;
+
+    top:15px;
+    right:20px;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:rgba(0,0,0,0.4);
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+}
+
+.close-btn:hover{
+
+    background:red;
+}
+
+</style>
+
+<script>
+
+function openPopup(title,img,info){
+
+    document.getElementById("popup").style.display="flex";
+
+    document.getElementById("popup-title").innerHTML=title;
+
+    document.getElementById("popup-img").src=img;
+
+    document.getElementById("popup-info").innerHTML=info;
+}
+function openCityPopup(title,img,info){
+
+    document.getElementById("cityPopup").style.display="flex";
+
+    document.getElementById("city-title").innerHTML=title;
+
+    document.getElementById("city-img").src=img;
+
+    document.getElementById("city-info").innerHTML=info;
+}
+function closePopup(){
+
+    document.getElementById("popup").style.display="none";
+}
+function closeCityPopup(){
+
+    document.getElementById("cityPopup").style.display="none";
+}
+
+window.onclick=function(e){
+
+    let popup=document.getElementById("popup");
+
+    if(e.target==popup){
+
+        popup.style.display="none";
+    }
+}
+
+</script>
+<!-- CITY POPUP START -->
+
+<div class="popup" id="cityPopup">
+
+    <div class="popup-box">
+
+        <span class="close-btn" onclick="closeCityPopup()">
+            ✖
+        </span>
+
+        <img id="city-img">
+
+        <h1 id="city-title"></h1>
+
+        <p id="city-info"></p>
+
+    </div>
+
+</div>
+
+<!-- CITY POPUP END -->
+<!-- POPUP END -->
+</body>
+
+</html>

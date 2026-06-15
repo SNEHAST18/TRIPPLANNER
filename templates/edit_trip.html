@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Trip</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+            url('/static/editbg.jpeg') no-repeat center center/cover;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            overflow:hidden;
+
+            position:relative;
+
+            color:white;
+
+            padding:20px;
+
+            animation:bgMove 18s ease-in-out infinite alternate;
+
+        }
+
+        /* BACKGROUND ANIMATION */
+
+        @keyframes bgMove{
+
+            0%{
+                background-position:center top;
+            }
+
+            50%{
+                background-position:center center;
+            }
+
+            100%{
+                background-position:center bottom;
+            }
+
+        }
+
+        /* GLOW EFFECT */
+
+        body::before{
+
+            content:"";
+
+            position:absolute;
+
+            width:500px;
+            height:500px;
+
+            background:rgba(0,198,255,0.15);
+
+            border-radius:50%;
+
+            filter:blur(120px);
+
+            top:-120px;
+            right:-100px;
+
+            animation:glowMove 8s ease-in-out infinite alternate;
+
+            z-index:0;
+
+        }
+
+        @keyframes glowMove{
+
+            from{
+                transform:translateY(0px) translateX(0px);
+            }
+
+            to{
+                transform:translateY(50px) translateX(-50px);
+            }
+
+        }
+
+        /* PROFILE BUTTON */
+
+        .profile-btn{
+
+            position:fixed;
+
+            top:25px;
+            right:25px;
+
+            z-index:1000;
+
+            text-decoration:none;
+
+            color:white;
+
+            padding:14px 24px;
+
+            border-radius:35px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(12px);
+
+            border:1px solid rgba(255,255,255,0.18);
+
+            font-weight:bold;
+
+            transition:0.3s;
+
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+
+        }
+
+        .profile-btn:hover{
+
+            background:white;
+
+            color:black;
+
+            transform:translateY(-3px) scale(1.05);
+
+        }
+
+        /* MAIN CONTAINER */
+
+        .container{
+
+            position:relative;
+
+            z-index:2;
+
+            width:100%;
+            max-width:540px;
+
+            animation:fadeUp 1s ease;
+
+        }
+
+        @keyframes fadeUp{
+
+            from{
+
+                opacity:0;
+
+                transform:translateY(40px);
+
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateY(0);
+
+            }
+
+        }
+
+        /* TITLE */
+
+        .title{
+
+            text-align:center;
+
+            margin-bottom:28px;
+
+        }
+
+        .title h1{
+
+            font-size:44px;
+
+            margin-bottom:10px;
+
+            color:#00c6ff;
+
+            text-shadow:
+            0 0 12px rgba(0,198,255,0.8);
+
+            animation:titleGlow 2s ease-in-out infinite alternate;
+
+        }
+
+        .title p{
+
+            color:#ddd;
+
+            font-size:16px;
+
+        }
+
+        @keyframes titleGlow{
+
+            from{
+                text-shadow:0 0 10px #00c6ff;
+            }
+
+            to{
+                text-shadow:
+                0 0 20px #00c6ff,
+                0 0 40px #0072ff;
+            }
+
+        }
+
+        /* FORM CARD */
+
+        .form-box{
+
+            background:rgba(15,15,25,0.58);
+
+            backdrop-filter:blur(16px);
+
+            border:1px solid rgba(255,255,255,0.12);
+
+            padding:38px;
+
+            border-radius:30px;
+
+            box-shadow:
+            0 8px 30px rgba(0,0,0,0.4),
+            0 0 15px rgba(0,198,255,0.08);
+
+            transition:0.4s;
+
+        }
+
+        .form-box:hover{
+
+            transform:translateY(-4px);
+
+            box-shadow:
+            0 12px 35px rgba(0,0,0,0.5),
+            0 0 25px rgba(0,198,255,0.15);
+
+        }
+
+        /* INPUTS */
+
+        .input-box{
+
+            width:100%;
+
+            padding:16px 18px;
+
+            border:none;
+            outline:none;
+
+            border-radius:18px;
+
+            margin-bottom:18px;
+
+            font-size:15px;
+
+            background:rgba(255,255,255,0.92);
+
+            transition:0.3s;
+
+        }
+
+        .input-box:focus{
+
+            transform:scale(1.02);
+
+            box-shadow:
+            0 0 15px rgba(0,198,255,0.45);
+
+        }
+
+        /* BUTTON */
+
+        .update-btn{
+
+            width:100%;
+
+            padding:16px;
+
+            border:none;
+
+            border-radius:35px;
+
+            background:
+            linear-gradient(to right,#00c6ff,#0072ff);
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+            box-shadow:
+            0 8px 20px rgba(0,114,255,0.35);
+
+        }
+
+        .update-btn:hover{
+
+            transform:translateY(-3px) scale(1.03);
+
+            box-shadow:
+            0 12px 28px rgba(0,114,255,0.45);
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            body{
+                padding:15px;
+            }
+
+            .title h1{
+                font-size:34px;
+            }
+
+            .form-box{
+                padding:28px;
+            }
+
+            .profile-btn{
+
+                top:18px;
+                right:18px;
+
+                padding:12px 18px;
+
+                font-size:14px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- PROFILE BUTTON -->
+
+    <a href="/dashboard" class="profile-btn">
+        👤 Profile
+    </a>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- TITLE -->
+
+        <div class="title">
+
+            <h1>Edit Your Trip ✏️</h1>
+
+            <p>
+                Update your beautiful journey details 🌍
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-box">
+
+            <form method="POST">
+
+                <!-- TRIP NAME -->
+
+                <input
+                    type="text"
+                    name="trip_name"
+                    value="{{trip[0]}}"
+                    class="input-box"
+                    required>
+
+                <!-- DESTINATION -->
+
+                <input
+                    type="text"
+                    name="destination"
+                    value="{{trip[1]}}"
+                    class="input-box"
+                    required>
+
+                <!-- DATE -->
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{trip[2]}}"
+                    class="input-box"
+                    required>
+
+                <!-- BUDGET -->
+
+                <input
+                    type="number"
+                    name="budget"
+                    value="{{trip[3]}}"
+                    class="input-box"
+                    required>
+
+                <!-- BUTTON -->
+
+                <button type="submit" class="update-btn">
+
+                    🚀 Save Changes
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

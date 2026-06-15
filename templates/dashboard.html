@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            min-height:100vh;
+            background:url('/static/dashboard.jpeg') no-repeat center center/cover;
+            color:white;
+            position:relative;
+            overflow-x:hidden;
+
+            animation:bgMove 18s ease-in-out infinite alternate;
+        }
+
+        /* ANIMATED OVERLAY */
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:100%;
+            height:100%;
+
+            background:
+            radial-gradient(circle at top left, rgba(0,198,255,0.18), transparent 30%),
+            radial-gradient(circle at bottom right, rgba(0,114,255,0.18), transparent 35%),
+            rgba(0,0,0,0.38);
+
+            z-index:0;
+
+            animation:overlayPulse 8s ease-in-out infinite alternate;
+        }
+
+        /* FLOATING GLOW */
+
+        body::after{
+            content:"";
+            position:absolute;
+            width:500px;
+            height:500px;
+            background:rgba(0,198,255,0.15);
+            filter:blur(120px);
+            border-radius:50%;
+            top:-120px;
+            right:-120px;
+
+            animation:moveGlow 8s ease-in-out infinite alternate;
+
+            z-index:0;
+        }
+
+        @keyframes moveGlow{
+
+            from{
+                transform:translateY(0px) translateX(0px);
+            }
+
+            to{
+                transform:translateY(50px) translateX(-50px);
+            }
+
+        }
+
+        @keyframes overlayPulse{
+
+            from{
+                opacity:0.8;
+            }
+
+            to{
+                opacity:1;
+            }
+
+        }
+
+        @keyframes bgMove{
+
+            0%{
+                background-position:center top;
+            }
+
+            50%{
+                background-position:center center;
+            }
+
+            100%{
+                background-position:center bottom;
+            }
+
+        }
+
+        .container{
+            position:relative;
+            z-index:2;
+            padding:30px 40px;
+        }
+
+        /* TOPBAR */
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-start;
+            flex-wrap:wrap;
+            gap:25px;
+
+            animation:fadeTop 1s ease;
+        }
+
+        @keyframes fadeTop{
+
+            from{
+                opacity:0;
+                transform:translateY(-25px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+        .welcome h1{
+            font-size:42px;
+            margin-bottom:8px;
+
+            animation:glow 2s ease-in-out infinite alternate;
+        }
+
+        .welcome p{
+            color:#ddd;
+            font-size:16px;
+        }
+
+        @keyframes glow{
+
+            from{
+                text-shadow:0 0 10px #00c6ff;
+            }
+
+            to{
+                text-shadow:
+                0 0 20px #00c6ff,
+                0 0 40px #0072ff;
+            }
+
+        }
+
+        /* RIGHT SECTION */
+
+        .right-section{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        /* SEARCH */
+
+        .search-box{
+            padding:12px 18px;
+            border:none;
+            outline:none;
+            border-radius:25px;
+            width:240px;
+            background:rgba(255,255,255,0.92);
+            font-size:14px;
+
+            transition:0.3s;
+        }
+
+        .search-box:focus{
+
+            transform:scale(1.03);
+
+            box-shadow:
+            0 0 15px rgba(0,198,255,0.5);
+
+        }
+
+        /* SORT */
+
+        .sort-box{
+            padding:12px 18px;
+            border:none;
+            outline:none;
+            border-radius:25px;
+            cursor:pointer;
+            font-size:14px;
+            background:rgba(255,255,255,0.92);
+
+            transition:0.3s;
+        }
+
+        .sort-box:hover{
+            transform:scale(1.03);
+        }
+
+        /* BUTTONS */
+
+        .nav-btn,
+        .create-btn{
+
+            position:relative;
+
+            overflow:hidden;
+
+            padding:12px 22px;
+
+            border-radius:30px;
+
+            text-decoration:none;
+
+            color:white;
+
+            font-weight:bold;
+
+            transition:0.3s;
+
+            display:inline-block;
+        }
+
+        /* SHINE EFFECT */
+
+        .nav-btn::before,
+        .create-btn::before{
+
+            content:"";
+
+            position:absolute;
+
+            top:0;
+            left:-100%;
+
+            width:100%;
+            height:100%;
+
+            background:linear-gradient(
+                120deg,
+                transparent,
+                rgba(255,255,255,0.5),
+                transparent
+            );
+
+            transition:0.6s;
+        }
+
+        .nav-btn:hover::before,
+        .create-btn:hover::before{
+
+            left:100%;
+        }
+
+        .nav-btn{
+
+            background:rgba(255,255,255,0.15);
+
+            backdrop-filter:blur(10px);
+
+            border:1px solid rgba(255,255,255,0.15);
+        }
+
+        .nav-btn:hover{
+
+            background:white;
+
+            color:black;
+
+            transform:translateY(-3px) scale(1.04);
+        }
+
+        .create-btn{
+
+            background:linear-gradient(to right,#00c6ff,#0072ff);
+
+            box-shadow:0 6px 18px rgba(0,114,255,0.4);
+        }
+
+        .create-btn:hover{
+
+            transform:translateY(-3px) scale(1.05);
+        }
+
+        /* SUMMARY */
+
+        .summary{
+
+            margin-top:40px;
+
+            display:flex;
+
+            gap:22px;
+
+            flex-wrap:wrap;
+        }
+
+        .summary-card{
+
+            position:relative;
+
+            overflow:hidden;
+
+            background:rgba(255,255,255,0.10);
+
+            backdrop-filter:blur(14px);
+
+            border:1px solid rgba(255,255,255,0.12);
+
+            padding:25px;
+
+            border-radius:24px;
+
+            width:230px;
+
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+
+            transition:0.35s;
+
+            animation:showUp 0.8s ease forwards;
+        }
+
+        .summary-card::before{
+
+            content:"";
+
+            position:absolute;
+
+            top:-50%;
+            left:-50%;
+
+            width:200%;
+            height:200%;
+
+            background:linear-gradient(
+                120deg,
+                transparent,
+                rgba(255,255,255,0.08),
+                transparent
+            );
+
+            transform:rotate(25deg);
+
+            animation:shine 6s linear infinite;
+        }
+
+        .summary-card:hover{
+
+            transform:
+            translateY(-8px)
+            rotateX(4deg)
+            rotateY(-4deg);
+
+            box-shadow:0 15px 30px rgba(0,198,255,0.25);
+        }
+
+        .summary-card h3{
+
+            color:#00c6ff;
+
+            margin-bottom:12px;
+
+            position:relative;
+            z-index:2;
+        }
+
+        .summary-card p{
+
+            font-size:32px;
+
+            font-weight:bold;
+
+            position:relative;
+            z-index:2;
+        }
+
+        @keyframes shine{
+
+            0%{
+                transform:
+                translateX(-100%)
+                rotate(25deg);
+            }
+
+            100%{
+                transform:
+                translateX(100%)
+                rotate(25deg);
+            }
+
+        }
+
+        /* TRIP HEADER */
+
+        .trip-header{
+
+            margin-top:55px;
+
+            margin-bottom:28px;
+        }
+
+        .trip-header h2{
+
+            font-size:46px;
+
+            color:#00c6ff;
+
+            animation:glow 2s ease-in-out infinite alternate;
+        }
+
+        /* TRIPS */
+
+        .trips{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            gap:25px;
+        }
+
+        /* CARDS */
+
+        .card{
+
+            width:300px;
+
+            padding:22px;
+
+            border-radius:22px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(12px);
+
+            box-shadow:0 8px 20px rgba(0,0,0,0.35);
+
+            transition:0.4s;
+
+            animation:cardFloat 0.9s ease;
+        }
+
+        .card:hover{
+
+            transform:translateY(-10px) scale(1.02);
+
+            box-shadow:0 15px 30px rgba(0,0,0,0.45);
+        }
+
+        @keyframes showUp{
+
+            from{
+
+                opacity:0;
+
+                transform:
+                translateY(40px)
+                scale(0.95);
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:
+                translateY(0)
+                scale(1);
+            }
+
+        }
+
+        @keyframes cardFloat{
+
+            from{
+
+                opacity:0;
+
+                transform:translateY(50px);
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateY(0);
+            }
+
+        }
+
+        .card h3{
+
+            font-size:27px;
+
+            margin-bottom:15px;
+        }
+
+        .card p{
+
+            margin:10px 0;
+
+            font-size:16px;
+        }
+
+        /* STATUS */
+
+        .status{
+
+            margin-top:12px;
+
+            display:inline-block;
+
+            padding:8px 15px;
+
+            border-radius:20px;
+
+            font-weight:bold;
+
+            font-size:14px;
+        }
+
+        .completed{
+
+            background:rgba(0,255,150,0.2);
+
+            color:#00ff99;
+        }
+
+        .upcoming{
+
+            background:rgba(255,255,255,0.15);
+
+            color:white;
+        }
+
+        /* BUTTONS */
+
+        .btns{
+            margin-top:18px;
+        }
+
+        .btn{
+
+            display:inline-block;
+
+            margin:5px;
+
+            padding:10px 14px;
+
+            border-radius:18px;
+
+            background:white;
+
+            color:black;
+
+            text-decoration:none;
+
+            font-size:13px;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#ddd;
+
+            transform:translateY(-2px) scale(1.05);
+        }
+
+        /* EMPTY */
+
+        .empty-box{
+
+            width:100%;
+
+            text-align:center;
+
+            margin-top:100px;
+        }
+
+        .empty-box h2{
+
+            font-size:42px;
+
+            margin-bottom:15px;
+        }
+
+        .empty-box p{
+
+            margin-bottom:25px;
+
+            font-size:18px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            .container{
+                padding:20px;
+            }
+
+            .topbar{
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            .right-section{
+                width:100%;
+                flex-direction:column;
+                align-items:stretch;
+            }
+
+            .search-box,
+            .sort-box{
+                width:100%;
+            }
+
+            .summary{
+                justify-content:center;
+            }
+
+            .trips{
+                justify-content:center;
+            }
+
+            .card{
+                width:100%;
+            }
+
+            .welcome h1{
+                font-size:34px;
+            }
+
+            .trip-header h2{
+                font-size:38px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome">
+
+            <h1>Hello {{name}} 👋</h1>
+
+            <p>
+                Plan and manage your journeys beautifully ✈️
+            </p>
+
+        </div>
+
+        <div class="right-section">
+
+            <!-- SEARCH -->
+
+            <form method="GET" action="/dashboard">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="🔍 Search trips..."
+                    class="search-box">
+
+            </form>
+
+            <!-- SORT -->
+
+            <select
+                class="sort-box"
+                onchange="window.location.href=this.value">
+
+                <option value="/dashboard">
+                    📅 Sort By
+                </option>
+
+                <option value="/dashboard?sort=new">
+                    New to Old
+                </option>
+
+                <option value="/dashboard?sort=old">
+                    Old to New
+                </option>
+
+                <option value="/dashboard?sort=year">
+                    Year Wise
+                </option>
+
+            </select>
+
+            <!-- HOME -->
+
+            <a href="/" class="nav-btn">
+                🏠 Home
+            </a>
+
+            <!-- CREATE -->
+
+            <a href="/create_trip" class="create-btn">
+                + Create Trip
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <h3>Total Trips</h3>
+            <p>{{total_trips}}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Budget</h3>
+            <p>₹ {{total_budget}}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Completed</h3>
+            <p>{{completed_trips}}</p>
+        </div>
+
+    </div>
+
+    <!-- TRIP HEADER -->
+
+    <div class="trip-header">
+
+        <h2>My Trips ✈️</h2>
+
+    </div>
+
+    <!-- TRIPS -->
+
+    <div class="trips">
+
+        {% if trips %}
+
+            {% for trip in trips %}
+
+            <div class="card">
+
+                <h3>{{trip[0]}}</h3>
+
+                <p>📍 {{trip[1]}}</p>
+
+                <p>📅 {{trip[2]}}</p>
+
+                <p>💰 ₹{{trip[3]}}</p>
+
+                {% if trip[4] == 'Completed' %}
+
+                    <div class="status completed">
+                        ✅ Completed
+                    </div>
+
+                {% else %}
+
+                    <div class="status upcoming">
+                        🕒 Upcoming
+                    </div>
+
+                {% endif %}
+
+                <div class="btns">
+
+                    <a href="/view_expenses/{{loop.index0}}" class="btn">
+                        View
+                    </a>
+
+                    <a href="/edit_trip/{{loop.index0}}" class="btn">
+                        Edit
+                    </a>
+
+                    <a href="/delete_trip/{{loop.index0}}" class="btn">
+                        Delete
+                    </a>
+
+                    <a href="/complete_trip/{{loop.index0}}" class="btn">
+                        Complete
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-box">
+
+                <h2>No Trips Yet ✈️</h2>
+
+                <p>
+                    Start planning your first adventure!
+                </p>
+
+                <a href="/create_trip" class="create-btn">
+                    + Create Trip
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Create Trip</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        /* BODY */
+
+        body{
+
+            min-height:100vh;
+
+            background-image:url('/static/createbg.jpeg');
+
+            background-position:center;
+
+            background-repeat:no-repeat;
+
+            background-size:cover;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            position:relative;
+
+            color:white;
+
+            padding:20px;
+
+            overflow:hidden;
+
+            animation:bgZoom 18s ease-in-out infinite alternate;
+
+        }
+
+        /* DARK OVERLAY */
+
+        body::before{
+
+            content:"";
+
+            position:absolute;
+
+            width:100%;
+
+            height:100%;
+
+            background:rgba(0,0,0,0.45);
+
+            z-index:0;
+
+        }
+
+        /* BACKGROUND ANIMATION */
+
+        @keyframes bgZoom{
+
+            0%{
+                background-size:100%;
+            }
+
+            100%{
+                background-size:110%;
+            }
+
+        }
+
+        /* GLOW ANIMATION */
+
+        @keyframes glow{
+
+            from{
+                text-shadow:0 0 10px #00c6ff;
+            }
+
+            to{
+                text-shadow:
+                0 0 20px #00c6ff,
+                0 0 35px #0072ff;
+            }
+
+        }
+
+        /* FLOATING PROFILE BUTTON */
+
+        .back-btn{
+
+            position:fixed;
+
+            top:25px;
+
+            right:25px;
+
+            z-index:1000;
+
+            text-decoration:none;
+
+            color:white;
+
+            padding:14px 24px;
+
+            border-radius:35px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(12px);
+
+            border:1px solid rgba(255,255,255,0.2);
+
+            font-weight:bold;
+
+            transition:0.3s;
+
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+
+        }
+
+        .back-btn:hover{
+
+            background:white;
+
+            color:black;
+
+            transform:translateY(-3px) scale(1.04);
+
+        }
+
+        /* MAIN CONTAINER */
+
+        .container{
+
+            position:relative;
+
+            z-index:2;
+
+            width:100%;
+
+            max-width:540px;
+
+        }
+
+        /* TITLE */
+
+        .title{
+
+            text-align:center;
+
+            margin-bottom:28px;
+
+        }
+
+        .title h1{
+
+            font-size:44px;
+
+            margin-bottom:12px;
+
+            color:#00c6ff;
+
+            text-shadow:0 0 12px rgba(0,198,255,0.8);
+
+            animation:glow 2s ease-in-out infinite alternate;
+
+        }
+
+        .title p{
+
+            color:#ddd;
+
+            font-size:16px;
+
+        }
+
+        /* FORM BOX */
+
+        .form-box{
+
+            background:rgba(255,255,255,0.03);
+
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.12);
+
+            padding:38px;
+
+            border-radius:28px;
+
+            box-shadow:0 8px 32px rgba(0,0,0,0.25);
+
+        }
+
+        /* INPUTS */
+
+        .input-box{
+
+            width:100%;
+
+            padding:16px 18px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:18px;
+
+            margin-bottom:18px;
+
+            font-size:15px;
+
+            background:white;
+
+            transition:0.3s;
+
+        }
+
+        .input-box:focus{
+
+            transform:scale(1.01);
+
+        }
+
+        .input-box::placeholder{
+
+            color:#666;
+
+        }
+
+        /* BUTTON */
+
+        .create-btn{
+
+            width:100%;
+
+            padding:16px;
+
+            border:none;
+
+            border-radius:32px;
+
+            background:linear-gradient(to right,#00c6ff,#0072ff);
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+            margin-top:5px;
+
+        }
+
+        .create-btn:hover{
+
+            transform:scale(1.03);
+
+            box-shadow:0 8px 20px rgba(0,114,255,0.4);
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            body{
+
+                padding:15px;
+
+            }
+
+            .title h1{
+
+                font-size:36px;
+
+            }
+
+            .form-box{
+
+                padding:28px;
+
+            }
+
+            .back-btn{
+
+                top:18px;
+
+                right:18px;
+
+                padding:12px 18px;
+
+                font-size:14px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- PROFILE BUTTON -->
+
+    <a href="/dashboard" class="back-btn">
+
+        👤 Profile
+
+    </a>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- TITLE -->
+
+        <div class="title">
+
+            <h1>Create New Trip ✈️</h1>
+
+            <p>
+
+                Plan your next beautiful adventure 😎
+
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-box">
+
+            <form method="POST">
+
+                <!-- TRIP NAME -->
+
+                <input
+                    type="text"
+                    name="trip_name"
+                    placeholder="✈️ Trip Name"
+                    class="input-box"
+                    required>
+
+                <!-- DESTINATION -->
+
+                <input
+                    type="text"
+                    name="destination"
+                    placeholder="📍 Destination"
+                    class="input-box"
+                    required>
+
+                <!-- DATE -->
+
+                <input
+                    type="date"
+                    name="date"
+                    class="input-box"
+                    required>
+
+                <!-- BUDGET -->
+
+                <input
+                    type="number"
+                    name="budget"
+                    placeholder="💰 Budget"
+                    class="input-box"
+                    required>
+
+                <!-- BUTTON -->
+
+                <button type="submit" class="create-btn">
+
+                    🚀 Create Trip
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
